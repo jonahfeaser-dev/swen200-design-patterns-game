@@ -1,6 +1,6 @@
 task downloadFile(type: Download) {
   quiet true
-  src 'https://www.dropbox.com/s/x6mjl3wvvnildra/lab4-instructor-tests.zip?dl=1'
+  src 'https://www.dropbox.com/s/ynq048wbd2kyuk1/lab5-instructor-tests.zip?dl=1'
   dest new File(buildDir, 'dist/instructor-tests.zip')
 }
 

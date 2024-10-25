@@ -103,8 +103,8 @@ public class TestScope {
   public void testPlasmaStabilizerScope() throws AttachmentException {
     Weapon p1 = new PlasmaCannon();
     Stabilizer s1 = new Stabilizer(p1);
-    Scope PlasmaStabilizerScope = new Scope(s1);
-    assertEquals(86, PlasmaStabilizerScope.fire(30));
-    assertEquals(50, PlasmaStabilizerScope.getMaxRange());
+    Scope plasmaStabilizerScope = new Scope(s1);
+    assertEquals(86, plasmaStabilizerScope.fire(30));
+    assertEquals(50, plasmaStabilizerScope.getMaxRange());
   }
 }

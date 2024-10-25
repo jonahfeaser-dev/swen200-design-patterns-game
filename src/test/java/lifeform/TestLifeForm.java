@@ -122,13 +122,13 @@ public class TestLifeForm {
 
   @Test
   public void testAttackWeaponNoAmmo() {
-    LifeForm entity = new MockLifeForm("Bob", 100, 50);
     Weapon w1 = new PlasmaCannon();
     w1.fire(5);
     w1.fire(5);
     w1.fire(5);
     w1.fire(5);
     assertEquals(0, w1.getShotsLeft());
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
     LifeForm entity2 = new MockLifeForm("Dave", 150);
     entity.pickUpWeapon(w1);
     entity.attack(entity2, 3);
@@ -137,13 +137,13 @@ public class TestLifeForm {
 
   @Test
   public void testAttackMeleeNoHurt() {
-    LifeForm entity = new MockLifeForm("Bob", 100, 50);
     Weapon w1 = new PlasmaCannon();
     w1.fire(5);
     w1.fire(5);
     w1.fire(5);
     w1.fire(5);
     assertEquals(0, w1.getShotsLeft());
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
     LifeForm entity2 = new MockLifeForm("Dave", 150);
     entity.pickUpWeapon(w1);
     entity.attack(entity2, 7);
