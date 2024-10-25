@@ -82,6 +82,9 @@ public class Cell {
    */
   public boolean addWeapon(Weapon addWeapon) {
     for (int i = 0; i < weapons.length; i++) {
+      if(weapons[i] == addWeapon) {
+        return false;
+      }
       if (weapons[i] == null) {
         weapons[i] = addWeapon;
         weaponCount++;

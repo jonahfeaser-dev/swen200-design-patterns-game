@@ -40,11 +40,11 @@ after the certain lab is finished.)
 
 Answer: Using the following table
 
-| Task                           | Assignee       | Deadline | Progress (date)                                                     |
-|--------------------------------|----------------|----------|---------------------------------------------------------------------|
-| Modifying the Cell Class       | Amanda DiFalco | 10/25    | testAddWeapons inst test failing, not ready for environment (10/24) |
-| Environment Class as Singleton | Madison Shook  | 10/27    |                                                                     |
-| Distance Calculations          | Jonah Feaser   | 10/29    |                                                                     |
+| Task                           | Assignee       | Deadline | Progress (date)                                                                                                     |
+|--------------------------------|----------------|----------|---------------------------------------------------------------------------------------------------------------------|
+| Modifying the Cell Class       | Amanda DiFalco | 10/25    | testAddWeapons inst test failing, not ready for environment (10/24)<br/> FINISHED and ready for environment (10/24) |
+| Environment Class as Singleton | Madison Shook  | 10/27    |                                                                                                                     |
+| Distance Calculations          | Jonah Feaser   | 10/29    |                                                                                                                     |
 
 # Team Meeting Log
 
