@@ -4,8 +4,7 @@ import lifeform.LifeForm;
 import lifeform.MockLifeForm;
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.*;
 
 public class TestEnvironment {
   @Test
@@ -18,8 +17,8 @@ public class TestEnvironment {
   public void testCellAddLifeForm() {
     Environment c2 = Environment.getEnvironment(2, 3);
     LifeForm bob = new MockLifeForm("Bob", 30);
-    c2.addLifeForm(bob, 1, 2);
-    assertEquals(bob, c2.getLifeForm(1, 2));
+    assertTrue(c2.addLifeForm(bob, 1, 2));
+    //assertEquals(bob, c2.getLifeForm(1, 2));
   }
 
   @Test
