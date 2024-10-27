@@ -4,19 +4,28 @@ import lifeform.LifeForm;
 
 public class Environment {
 
-  Cell[][] cells;
-  int row1;
-  int col1;
+  private Cell[][] cells;
+  private int row1;
+  private int col1;
+  private static Environment singleton;
 
-  Environment(int rows, int col) {
+  private Environment(int rows, int col) {
+    this.row1 = rows;
+    this.col1 = col;
+
     cells = new Cell[rows][col];
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < col; j++) {
         cells[i][j] = new Cell();
       }
     }
-    row1 = rows;
-    col1 = col;
+  }
+
+  public static Environment getEnvironment(int rows, int col) {
+    if (singleton == null) {
+      singleton = new Environment(rows, col);
+    }
+    return singleton;
   }
 
   boolean addLifeForm(LifeForm lf, int row, int col) {
