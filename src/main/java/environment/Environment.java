@@ -86,9 +86,9 @@ public class Environment {
 
   public Weapon[] getWeapons(int row, int col) {
     if (row1 > row && col1 > col) {
-      cells[row][col].getWeapons();
-
+      return cells[row][col].getWeapons();
     }
+    return null;
   }
 
 

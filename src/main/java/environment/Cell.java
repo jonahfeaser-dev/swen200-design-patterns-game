@@ -120,6 +120,11 @@ public class Cell {
   }
 
   public Weapon[] getWeapons() {
-    return weapons.toArray(new Weapon[0]);
+    Weapon[] weaponArray = new Weapon[weaponCount];
+
+    for(int i = 0; i < weaponCount; i++) {
+      weaponArray[i] = weapons[i];
+    }
+    return weaponArray;
   }
 }
