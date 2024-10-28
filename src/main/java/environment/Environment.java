@@ -1,6 +1,7 @@
 package environment;
 
 import lifeform.LifeForm;
+import weapon.Weapon;
 
 public class Environment {
 
@@ -43,7 +44,53 @@ public class Environment {
   }
 
   LifeForm getLifeForm(int row, int col) {
-    return cells[row][col].getLifeForm();
-
+    if (row1 > row && col1 > col) {
+      return cells[row][col].getLifeForm();
+    }
+    return null;
   }
+
+  public static void resetSingleton() {
+    singleton = null;
+  }
+
+  public int getNumRows() {
+    return row1;
+  }
+  public int getNumCols() {
+    return col1;
+  }
+
+  public boolean addWeapon(Weapon weapon, int row, int col) {
+    if (row1 > row && col1 > col) {
+      return cells[row][col].addWeapon(weapon);
+    }
+    return false;
+  }
+
+  public Weapon removeWeapon(Weapon weapon, int row, int col) {
+    if (row1 > row && col1 > col) {
+      return cells[row][col].removeWeapon(weapon);
+    }
+    return null;
+  }
+
+  public void clearBoard() {
+    for (int i = 0; i < row1; i++) {
+      for (int j = 0; j < col1; j++) {
+        cells[i][j].removeLifeForm();
+        cells[i][j].clearWeapons();
+      }
+    }
+  }
+
+  public Weapon[] getWeapons(int row, int col) {
+    if (row1 > row && col1 > col) {
+      cells[row][col].getWeapons();
+
+    }
+  }
+
+
+
 }

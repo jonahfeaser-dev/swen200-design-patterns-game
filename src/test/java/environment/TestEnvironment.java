@@ -2,13 +2,26 @@ package environment;
 
 import lifeform.LifeForm;
 import lifeform.MockLifeForm;
+import org.junit.Before;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
 
 public class TestEnvironment {
+
+  @Before
+  public void setUp() throws Exception {
+    Environment.resetSingleton();
+  }
+
   @Test
-  public void testCellExists() {
+  public void testCellInitialization() {
+    Environment e = Environment.getEnvironment(1,1);
+    assertNull(e.getLifeForm(0, 0));
+  }
+
+  @Test
+  public void testCellExists2() {
     Environment c1 = Environment.getEnvironment(1, 1);
     assertNull(c1.getLifeForm(0, 0));
   }
@@ -41,12 +54,6 @@ public class TestEnvironment {
     assertEquals(bob, c2.getLifeForm(1, 2));
     c2.removeLifeForm(1, 2);
     assertNull(c2.getLifeForm(1, 2));
-  }
-
-  @Test
-  public void testCellInitialization() {
-    Environment e = Environment.getEnvironment(1,1);
-    assertNull(e.getLifeForm(0, 0));
   }
 
 }

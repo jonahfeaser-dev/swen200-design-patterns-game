@@ -111,4 +111,15 @@ public class Cell {
     }
     return null;
   }
+
+  public void clearWeapons() {
+
+    for (int i = 0; i < weapons.length; i++) {
+      weapons[i] = null;
+    }
+  }
+
+  public Weapon[] getWeapons() {
+    return weapons.toArray(new Weapon[0]);
+  }
 }
