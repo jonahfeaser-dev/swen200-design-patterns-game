@@ -1,5 +1,6 @@
 package environment;
 
+import exceptions.EnvironmentException;
 import lifeform.LifeForm;
 
 import lifeform.MockLifeForm;
@@ -84,17 +85,47 @@ public class TestEnvironment {
     assertEquals(weapon, e.removeWeapon(weapon,1,1));
   }
 
-  @Test
-  public void testGetDistance() {
+  @Test(expected = EnvironmentException.class)
+  public void testGetDistanceDiffCol() throws EnvironmentException {
     Environment e = Environment.getEnvironment(3, 4);
     double distance = e.getDistance(1, 2, 1, 3);
     assertEquals(5.0, distance, .01);
-    distance = e.getDistance(1, 2, 1, 2);
-    assertEquals(0.0, distance, .01);
-    distance = e.getDistance(1, 1, 3, 1);
-    assertEquals(10.0, distance, .01);
-    distance = e.getDistance(1, 1, 3, 3);
-    assertEquals(14.1421, distance, .01);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    bob.setLocation(1, 2);
+    LifeForm steve = new MockLifeForm("Steve", 30);
+    steve.setLocation(1, 3);
+    assertEquals(5.0, e.getDistance(bob, steve), .01);
+    assertEquals(5.0, e.getDistance(steve, bob), .01);
+    LifeForm billy = new MockLifeForm("Billy", 30);
+    e.getDistance(billy, bob);
+  }
+
+  @Test(expected = EnvironmentException.class)
+  public void testGetDistanceDiffRow() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(3, 4);
+    assertEquals(10.0, e.getDistance(1, 1, 3, 1), .01);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    bob.setLocation(1, 1);
+    LifeForm steve = new MockLifeForm("Steve", 30);
+    steve.setLocation(3, 1);
+    assertEquals(10.0, e.getDistance(bob, steve), .01);
+    assertEquals(10.0, e.getDistance(steve, bob), .01);
+    e.getDistance(4, 4, 3, 4);
+  }
+
+  @Test(expected = EnvironmentException.class)
+  public void testGetDistanceDiffColAndRow() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(3, 4);
+    assertEquals(14.1421, e.getDistance(1, 1, 3, 3), .01);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    bob.setLocation(1, 1);
+    LifeForm steve = new MockLifeForm("Steve", 30);
+    steve.setLocation(3, 3);
+    assertEquals(14.1421, e.getDistance(bob, steve), .01);
+    assertEquals(14.1421, e.getDistance(steve, bob), .01);
+    e.getDistance(3, 5, 3, 4);
+    e.getDistance(0, 0, -1, 0);
+    e.getDistance(0, -1, 0, 0);
   }
 
 }

@@ -1,18 +1,19 @@
 package environment;
 
+import exceptions.EnvironmentException;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
 public class Environment {
 
   private Cell[][] cells;
-  private int row1;
-  private int col1;
+  private int lastRow;
+  private int lastCol;
   private static Environment singleton;
 
   private Environment(int rows, int col) {
-    this.row1 = rows;
-    this.col1 = col;
+    lastRow = rows;
+    lastCol = col;
 
     cells = new Cell[rows][col];
     for (int i = 0; i < rows; i++) {
@@ -30,7 +31,7 @@ public class Environment {
   }
 
   boolean addLifeForm(LifeForm lf, int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       cells[row][col].addLifeForm(lf);
       lf.setLocation(row, col);
       return true;
@@ -39,13 +40,13 @@ public class Environment {
   }
 
   void removeLifeForm(int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       cells[row][col].removeLifeForm();
     }
   }
 
   LifeForm getLifeForm(int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       return cells[row][col].getLifeForm();
     }
     return null;
@@ -56,29 +57,29 @@ public class Environment {
   }
 
   public int getNumRows() {
-    return row1;
+    return lastRow;
   }
   public int getNumCols() {
-    return col1;
+    return lastCol;
   }
 
   public boolean addWeapon(Weapon weapon, int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       return cells[row][col].addWeapon(weapon);
     }
     return false;
   }
 
   public Weapon removeWeapon(Weapon weapon, int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       return cells[row][col].removeWeapon(weapon);
     }
     return null;
   }
 
   public void clearBoard() {
-    for (int i = 0; i < row1; i++) {
-      for (int j = 0; j < col1; j++) {
+    for (int i = 0; i < lastRow; i++) {
+      for (int j = 0; j < lastCol; j++) {
         cells[i][j].removeLifeForm();
         cells[i][j].clearWeapons();
       }
@@ -86,13 +87,19 @@ public class Environment {
   }
 
   public Weapon[] getWeapons(int row, int col) {
-    if (row1 > row && col1 > col) {
+    if (lastRow > row && lastCol > col) {
       return cells[row][col].getWeapons();
     }
     return null;
   }
 
-  public double getDistance(int row1, int col1, int row2, int col2) {
+  public double getDistance(int row1, int col1, int row2, int col2) throws EnvironmentException {
+    if (row1 < 0 || row2 < 0 || row1 > lastRow || row2 > lastRow ) {
+      throw new EnvironmentException("out of bounds");
+    }
+    if (col1 < 0 || col2 < 0 || col1 > lastCol || col2 > lastCol) {
+      throw new EnvironmentException("out of bounds");
+    }
     double distance;
     if (row1 == row2) {
       distance = Math.abs(col1 - col2) * 5;
