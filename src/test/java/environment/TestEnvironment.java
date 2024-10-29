@@ -88,13 +88,13 @@ public class TestEnvironment {
   public void testGetDistance() {
     Environment e = Environment.getEnvironment(3, 4);
     double distance = e.getDistance(1, 2, 1, 3);
-    assertEquals(5, distance);
+    assertEquals(5.0, distance, .01);
     distance = e.getDistance(1, 2, 1, 2);
-    assertEquals(0, distance);
+    assertEquals(0.0, distance, .01);
     distance = e.getDistance(1, 1, 3, 1);
-    assertEquals(10, distance);
+    assertEquals(10.0, distance, .01);
     distance = e.getDistance(1, 1, 3, 3);
-    assertEquals(14.1421, distance);
+    assertEquals(14.1421, distance, .01);
   }
 
 }
