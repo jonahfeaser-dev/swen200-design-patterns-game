@@ -106,7 +106,7 @@ public class Environment {
   }
 
   public double getDistance(LifeForm lf1, LifeForm lf2) {
-    return 0;
+    return getDistance(lf1.getRow(), lf1.getCol(), lf2.getRow(), lf2.getCol());
   }
 
 

@@ -1,12 +1,14 @@
 package environment;
 
 import lifeform.LifeForm;
-import lifeform.MockLifeForm;
-import org.junit.Before;
-import org.junit.Test;
-import weapon.MockWeapon;
 
-import javax.annotation.processing.SupportedAnnotationTypes;
+import lifeform.MockLifeForm;
+
+import org.junit.Before;
+
+import org.junit.Test;
+
+import weapon.MockWeapon;
 
 import static org.junit.Assert.*;
 
