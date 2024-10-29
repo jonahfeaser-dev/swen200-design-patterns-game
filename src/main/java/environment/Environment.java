@@ -23,6 +23,12 @@ public class Environment {
     }
   }
 
+  /**
+   * Madison
+   * @param rows number of rows.
+   * @param col number of columns.
+   * @return a single instance of an Environment.
+   */
   public static Environment getEnvironment(int rows, int col) {
     if (singleton == null) {
       singleton = new Environment(rows, col);
@@ -30,6 +36,13 @@ public class Environment {
     return singleton;
   }
 
+  /**
+   * Madison
+   * @param lf the life form added.
+   * @param row the row you want to add it to.
+   * @param col the column you want to add it to.
+   * @return true if the lf is added, false if not.
+   */
   boolean addLifeForm(LifeForm lf, int row, int col) {
     if (lastRow > row && lastCol > col) {
       cells[row][col].addLifeForm(lf);
@@ -39,12 +52,23 @@ public class Environment {
     return false;
   }
 
+  /**
+   * Madison
+   * @param row the row you want to remove lf from.
+   * @param col the column you want to remove lf from.
+   */
   void removeLifeForm(int row, int col) {
     if (lastRow > row && lastCol > col) {
       cells[row][col].removeLifeForm();
     }
   }
 
+  /**
+   * Madison
+   * @param row row number.
+   * @param col column number.
+   * @return the life form or null if there is no life form.
+   */
   LifeForm getLifeForm(int row, int col) {
     if (lastRow > row && lastCol > col) {
       return cells[row][col].getLifeForm();
@@ -52,17 +76,37 @@ public class Environment {
     return null;
   }
 
+  /**
+   * Madison
+   * reset Environment to null.
+   */
   public static void resetSingleton() {
     singleton = null;
   }
 
+  /**
+   * Madison
+   * @return the number of rows in the Environment.
+   */
   public int getNumRows() {
     return lastRow;
   }
+
+  /**
+   * Madison
+   * @return the number of columns in the Environment.
+   */
   public int getNumCols() {
     return lastCol;
   }
 
+  /**
+   * Madison
+   * @param weapon you want added.
+   * @param row you added to.
+   * @param col you added to.
+   * @return true if the weapon is added, false if not.
+   */
   public boolean addWeapon(Weapon weapon, int row, int col) {
     if (lastRow > row && lastCol > col) {
       return cells[row][col].addWeapon(weapon);
@@ -70,6 +114,13 @@ public class Environment {
     return false;
   }
 
+  /**
+   * Madison
+   * @param weapon you want removed.
+   * @param row it's in.
+   * @param col it's in.
+   * @return the weapon that was removed, null if there is no weapon.
+   */
   public Weapon removeWeapon(Weapon weapon, int row, int col) {
     if (lastRow > row && lastCol > col) {
       return cells[row][col].removeWeapon(weapon);
@@ -77,6 +128,10 @@ public class Environment {
     return null;
   }
 
+  /**
+   * Madison
+   * clears the environment by removing life forms and weapons.
+   */
   public void clearBoard() {
     for (int i = 0; i < lastRow; i++) {
       for (int j = 0; j < lastCol; j++) {
@@ -86,6 +141,12 @@ public class Environment {
     }
   }
 
+  /**
+   * Madison
+   * @param row the weapon is in.
+   * @param col the weapon is in.
+   * @return the weapons in an array, null if there are no weapons.
+   */
   public Weapon[] getWeapons(int row, int col) {
     if (lastRow > row && lastCol > col) {
       return cells[row][col].getWeapons();
@@ -93,8 +154,17 @@ public class Environment {
     return null;
   }
 
+  /**
+   * Jonah
+   * @param row1 row one
+   * @param col1 col one
+   * @param row2 row two
+   * @param col2 col two
+   * @return the distance between life forms.
+   * @throws EnvironmentException if out of bounds.
+   */
   public double getDistance(int row1, int col1, int row2, int col2) throws EnvironmentException {
-    if (row1 < 0 || row2 < 0 || row1 > lastRow || row2 > lastRow ) {
+    if (row1 < 0 || row2 < 0 || row1 > lastRow || row2 > lastRow) {
       throw new EnvironmentException("out of bounds");
     }
     if (col1 < 0 || col2 < 0 || col1 > lastCol || col2 > lastCol) {
@@ -112,6 +182,12 @@ public class Environment {
     return distance;
   }
 
+  /**
+   * Jonah
+   * @param lf1 life form
+   * @param lf2 other life form
+   * @return the distance between life forms.
+   */
   public double getDistance(LifeForm lf1, LifeForm lf2) {
     return getDistance(lf1.getRow(), lf1.getCol(), lf2.getRow(), lf2.getCol());
   }

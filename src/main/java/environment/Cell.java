@@ -82,7 +82,7 @@ public class Cell {
    */
   public boolean addWeapon(Weapon addWeapon) {
     for (int i = 0; i < weapons.length; i++) {
-      if(weapons[i] == addWeapon) {
+      if (weapons[i] == addWeapon) {
         return false;
       }
       if (weapons[i] == null) {
@@ -112,6 +112,10 @@ public class Cell {
     return null;
   }
 
+  /**
+   * Madison
+   * clears all weapons from the weapons array.
+   */
   public void clearWeapons() {
 
     for (int i = 0; i < weapons.length; i++) {
@@ -119,10 +123,14 @@ public class Cell {
     }
   }
 
+  /**
+   * Madison
+   * @return an array with all the weapons in it.
+   */
   public Weapon[] getWeapons() {
     Weapon[] weaponArray = new Weapon[weaponCount];
 
-    for(int i = 0; i < weaponCount; i++) {
+    for (int i = 0; i < weaponCount; i++) {
       weaponArray[i] = weapons[i];
     }
     return weaponArray;

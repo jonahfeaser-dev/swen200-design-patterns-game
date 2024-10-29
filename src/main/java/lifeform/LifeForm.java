@@ -2,6 +2,9 @@ package lifeform;
 
 import weapon.Weapon;
 
+/**
+ * Madison
+ */
 public abstract class LifeForm {
   private String myName;
   protected int currentLifePoints;
@@ -11,8 +14,8 @@ public abstract class LifeForm {
   protected int col = -1;
 
   /**
+   * Madison
    * Create an instance
-   *
    * @param name   the name
    * @param points the life points
    */
@@ -104,8 +107,8 @@ public abstract class LifeForm {
   }
 
   /**
-   *
-   * @return
+   * Drops the weapon.
+   * @return the dropped weapon.
    */
   public Weapon dropWeapon() {
     if (hasWeapon()) {
@@ -117,8 +120,8 @@ public abstract class LifeForm {
   }
 
   /**
-   *
-   * @return
+   * If lf has a weapon or not.
+   * @return true if lf has weapon, false if not.
    */
   public boolean hasWeapon() {
     if (primaryWeapon != null) {
@@ -129,7 +132,7 @@ public abstract class LifeForm {
   }
 
   /**
-   *
+   * If the lf is already zero health current life points is made zero.
    */
   public void alreadyZeroHealth() {
     if (currentLifePoints <= 0) {
@@ -137,6 +140,11 @@ public abstract class LifeForm {
     }
   }
 
+  /**
+   * Madison
+   * @param row you want the lf to be at.
+   * @param col you want the lf to be at.
+   */
   public void setLocation(int row, int col) {
     if (row < 0 || col < 0) {
       return;
@@ -145,10 +153,18 @@ public abstract class LifeForm {
     this.col = col;
   }
 
+  /**
+   * Madison
+   * @return the row.
+   */
   public int getRow() {
     return row;
   }
 
+  /**
+   * Madison
+   * @return the column.
+   */
   public int getCol() {
     return col;
   }

@@ -13,53 +13,14 @@ import weapon.MockWeapon;
 
 import static org.junit.Assert.*;
 
+/**
+ * Author Madison
+ */
 public class TestEnvironment {
 
   @Before
   public void setUp() throws Exception {
     Environment.resetSingleton();
-  }
-
-  @Test
-  public void testCellInitialization() {
-    Environment e = Environment.getEnvironment(1,1);
-    assertNull(e.getLifeForm(0, 0));
-  }
-
-  @Test
-  public void testCellExists2() {
-    Environment c1 = Environment.getEnvironment(1, 1);
-    assertNull(c1.getLifeForm(0, 0));
-  }
-
-  @Test
-  public void testCellAddLifeForm() {
-    Environment c2 = Environment.getEnvironment(2, 3);
-    LifeForm bob = new MockLifeForm("Bob", 30);
-    assertTrue(c2.addLifeForm(bob, 1, 2));
-    //assertEquals(bob, c2.getLifeForm(1, 2));
-  }
-
-  @Test
-  public void testCellAddLifeForm2() {
-    Environment c3 = Environment.getEnvironment(2, 3);
-    LifeForm bob = new MockLifeForm("Bob", 30);
-    LifeForm steve = new MockLifeForm("Bob", 30);
-    c3.addLifeForm(bob, 0, 0);
-    assertEquals(bob, c3.getLifeForm(0, 0));
-    c3.addLifeForm(steve, 1, 1);
-    assertEquals(steve, c3.getLifeForm(1, 1));
-
-  }
-
-  @Test
-  public void testCellRemoveLifeForm() {
-    Environment c2 = Environment.getEnvironment(2, 3);
-    LifeForm bob = new MockLifeForm("Bob", 30);
-    c2.addLifeForm(bob, 1, 2);
-    assertEquals(bob, c2.getLifeForm(1, 2));
-    c2.removeLifeForm(1, 2);
-    assertNull(c2.getLifeForm(1, 2));
   }
 
   @Test
@@ -127,5 +88,51 @@ public class TestEnvironment {
     e.getDistance(0, 0, -1, 0);
     e.getDistance(0, -1, 0, 0);
   }
+
+  /**
+   * test for Decorator pattern start here
+   */
+  @Test
+  public void testCellInitialization() {
+    Environment e = Environment.getEnvironment(1,1);
+    assertNull(e.getLifeForm(0, 0));
+  }
+
+  @Test
+  public void testCellExists2() {
+    Environment c1 = Environment.getEnvironment(1, 1);
+    assertNull(c1.getLifeForm(0, 0));
+  }
+
+  @Test
+  public void testCellAddLifeForm() {
+    Environment c2 = Environment.getEnvironment(2, 3);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    assertTrue(c2.addLifeForm(bob, 1, 2));
+    //assertEquals(bob, c2.getLifeForm(1, 2));
+  }
+
+  @Test
+  public void testCellAddLifeForm2() {
+    Environment c3 = Environment.getEnvironment(2, 3);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    LifeForm steve = new MockLifeForm("Bob", 30);
+    c3.addLifeForm(bob, 0, 0);
+    assertEquals(bob, c3.getLifeForm(0, 0));
+    c3.addLifeForm(steve, 1, 1);
+    assertEquals(steve, c3.getLifeForm(1, 1));
+
+  }
+
+  @Test
+  public void testCellRemoveLifeForm() {
+    Environment c2 = Environment.getEnvironment(2, 3);
+    LifeForm bob = new MockLifeForm("Bob", 30);
+    c2.addLifeForm(bob, 1, 2);
+    assertEquals(bob, c2.getLifeForm(1, 2));
+    c2.removeLifeForm(1, 2);
+    assertNull(c2.getLifeForm(1, 2));
+  }
+
 
 }

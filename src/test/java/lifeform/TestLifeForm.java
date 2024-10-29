@@ -15,7 +15,39 @@ import static junit.framework.TestCase.assertEquals;
 
 import static junit.framework.TestCase.assertFalse;
 
+/**
+ * Author Madison
+ */
 public class TestLifeForm {
+
+
+  @Test
+  public void testStoreRowAndCol() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    entity.setLocation(3,4);
+    assertEquals(3, entity.getRow());
+    assertEquals(4, entity.getCol());
+
+  }
+
+  @Test
+  public void testInitializedToNegative() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    assertEquals(-1,entity.getRow());
+    assertEquals(-1,entity.getCol());
+  }
+
+  @Test
+  public void testNegativeParameter() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    entity.setLocation(-1,1);
+    assertEquals(-1,entity.getRow());
+    assertEquals(-1,entity.getCol());
+  }
+
+  /**
+   * test for decorator pattern start here:
+   */
   @Test
   public void testPoints() {
     LifeForm entity;
@@ -174,28 +206,5 @@ public class TestLifeForm {
     assertEquals(100, entity2.getCurrentLifePoints());
   }
 
-  @Test
-  public void testStoreRowAndCol() {
-    LifeForm entity = new MockLifeForm("Bob", 100, 50);
-    entity.setLocation(3,4);
-    assertEquals(3, entity.getRow());
-    assertEquals(4, entity.getCol());
-
-  }
-
-  @Test
-  public void testInitializedToNegative() {
-    LifeForm entity = new MockLifeForm("Bob", 100, 50);
-    assertEquals(-1,entity.getRow());
-    assertEquals(-1,entity.getCol());
-  }
-
-  @Test
-  public void testNegativeParameter() {
-    LifeForm entity = new MockLifeForm("Bob", 100, 50);
-    entity.setLocation(-1,1);
-    assertEquals(-1,entity.getRow());
-    assertEquals(-1,entity.getCol());
-  }
 
 }
