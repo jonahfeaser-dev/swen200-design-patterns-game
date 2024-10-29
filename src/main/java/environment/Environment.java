@@ -92,6 +92,23 @@ public class Environment {
     return null;
   }
 
+  public double getDistance(int row1, int col1, int row2, int col2) {
+    double distance;
+    if (row1 == row2) {
+      distance = Math.abs(col1 - col2) * 5;
+    } else if (col1 == col2) {
+      distance = Math.abs(row1 - row2) * 5;
+    } else {
+      distance = Math.sqrt(Math.pow(Math.abs(row1 - row2) * 5, 2)
+              + Math.pow(Math.abs(col1 - col2) * 5, 2));
+    }
+    return distance;
+  }
+
+  public double getDistance(LifeForm lf1, LifeForm lf2) {
+    return 0;
+  }
+
 
 
 }

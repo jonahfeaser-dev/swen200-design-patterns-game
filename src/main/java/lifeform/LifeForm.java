@@ -7,8 +7,8 @@ public abstract class LifeForm {
   protected int currentLifePoints;
   int attackStrength;
   Weapon primaryWeapon;
-  private int row = -1;
-  private int col = -1;
+  protected int row = -1;
+  protected int col = -1;
 
   /**
    * Create an instance

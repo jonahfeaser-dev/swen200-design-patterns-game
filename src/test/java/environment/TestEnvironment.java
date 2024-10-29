@@ -6,6 +6,8 @@ import org.junit.Before;
 import org.junit.Test;
 import weapon.MockWeapon;
 
+import javax.annotation.processing.SupportedAnnotationTypes;
+
 import static org.junit.Assert.*;
 
 public class TestEnvironment {
@@ -80,6 +82,17 @@ public class TestEnvironment {
     assertEquals(weapon, e.removeWeapon(weapon,1,1));
   }
 
-
+  @Test
+  public void testGetDistance() {
+    Environment e = Environment.getEnvironment(3, 4);
+    double distance = e.getDistance(1, 2, 1, 3);
+    assertEquals(5, distance);
+    distance = e.getDistance(1, 2, 1, 2);
+    assertEquals(0, distance);
+    distance = e.getDistance(1, 1, 3, 1);
+    assertEquals(10, distance);
+    distance = e.getDistance(1, 1, 3, 3);
+    assertEquals(14.1421, distance);
+  }
 
 }
