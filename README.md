@@ -40,17 +40,18 @@ after the certain lab is finished.)
 
 Answer: Using the following table
 
-| Task                           | Assignee       | Deadline | Progress (date)                                                                                                     |
-|--------------------------------|----------------|----------|---------------------------------------------------------------------------------------------------------------------|
-| Modifying the Cell Class       | Amanda DiFalco | 10/25    | testAddWeapons inst test failing, not ready for environment (10/24)<br/> FINISHED and ready for environment (10/24) |
-| Environment Class as Singleton | Madison Shook  | 10/27    | Modified Environment to implement singleton pattern. testEnvironment is all passing. Instructor tests for environment singleton are passing. All methods needed in Environment and Cell are added. Ready for distance calculations. (10/27)                                                                                                                    |
-| Distance Calculations          | Jonah Feaser   | 10/29    |                                                                                                                     |
+| Task                           | Assignee       | Deadline | Progress (date)                                                                                                                                                                                                                             |
+|--------------------------------|----------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Modifying the Cell Class       | Amanda DiFalco | 10/25    | testAddWeapons inst test failing, not ready for environment (10/24)<br/> FINISHED and ready for environment (10/24)                                                                                                                         |
+| Environment Class as Singleton | Madison Shook  | 10/27    | Modified Environment to implement singleton pattern. testEnvironment is all passing. Instructor tests for environment singleton are passing. All methods needed in Environment and Cell are added. Ready for distance calculations. (10/27) |
+| Distance Calculations          | Jonah Feaser   | 10/29    |                                                                                                                                                                                                                                             |
 
 # Team Meeting Log
 
 Please also include the in-class meetings. A team MUST meet at least twice out
 of class.
 
-| Meeting # | When          | Where   | Attendees | Note                                      |
-|-----------|---------------|---------|-----------|-------------------------------------------|
-| 1         | 10/24,2pm-3pm | MCT 162 | Everyone  | Split up the lab and determined deadlines |
+| Meeting # | When          | Where   | Attendees | Note                                                                                                                         |
+|-----------|---------------|---------|-----------|------------------------------------------------------------------------------------------------------------------------------|
+| 1         | 10/24,2pm-3pm | MCT 162 | Everyone  | Split up the lab and determined deadlines                                                                                    |
+| 2         | 10/29 1pm-2pm | MCT 162 | Everyone  | Discussed any problems we were having and fixing<br/>them together. Talked about things we need to do before<br/> submission |
