@@ -1,5 +1,6 @@
 package lifeform;
 
+import environment.Environment;
 import gameplay.SimpleTimer;
 import junit.framework.TestCase;
 import org.junit.Assert;
@@ -171,6 +172,30 @@ public class TestLifeForm {
     entity.pickUpWeapon(pc);
     entity.attack(entity2, 4);
     assertEquals(100, entity2.getCurrentLifePoints());
+  }
+
+  @Test
+  public void testStoreRowAndCol() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    entity.setLocation(3,4);
+    assertEquals(3, entity.getRow());
+    assertEquals(4, entity.getCol());
+
+  }
+
+  @Test
+  public void testInitializedToNegative() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    assertEquals(-1,entity.getRow());
+    assertEquals(-1,entity.getCol());
+  }
+
+  @Test
+  public void testNegativeParameter() {
+    LifeForm entity = new MockLifeForm("Bob", 100, 50);
+    entity.setLocation(-1,1);
+    assertEquals(-1,entity.getRow());
+    assertEquals(-1,entity.getCol());
   }
 
 }

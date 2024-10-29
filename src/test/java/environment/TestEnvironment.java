@@ -4,6 +4,7 @@ import lifeform.LifeForm;
 import lifeform.MockLifeForm;
 import org.junit.Before;
 import org.junit.Test;
+import weapon.MockWeapon;
 
 import static org.junit.Assert.*;
 
@@ -55,5 +56,30 @@ public class TestEnvironment {
     c2.removeLifeForm(1, 2);
     assertNull(c2.getLifeForm(1, 2));
   }
+
+  @Test
+  public void testInitializeSingleton() {
+    Environment e = Environment.getEnvironment(1, 1);
+    assertNull(e.getLifeForm(0, 0));
+  }
+
+  @Test
+  public void testAddWeaponToLocation() {
+    Environment e = Environment.getEnvironment(3, 4);
+    MockWeapon weapon = new MockWeapon();
+    e.addWeapon(weapon,1,1);
+    assertNotNull(e.getWeapons(1,1));
+  }
+
+  @Test
+  public void testRemoveWeapon() {
+    Environment e = Environment.getEnvironment(3, 4);
+    MockWeapon weapon = new MockWeapon();
+    e.addWeapon(weapon,1,1);
+    assertNotNull(e.getWeapons(1,1));
+    assertEquals(weapon, e.removeWeapon(weapon,1,1));
+  }
+
+
 
 }

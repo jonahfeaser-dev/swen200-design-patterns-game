@@ -7,6 +7,8 @@ public abstract class LifeForm {
   protected int currentLifePoints;
   int attackStrength;
   Weapon primaryWeapon;
+  private int row = -1;
+  private int col = -1;
 
   /**
    * Create an instance
@@ -135,6 +137,21 @@ public abstract class LifeForm {
     }
   }
 
+  public void setLocation(int row, int col) {
+    if (row < 0 || col < 0) {
+      return;
+    }
+    this.row = row;
+    this.col = col;
+  }
+
+  public int getRow() {
+    return row;
+  }
+
+  public int getCol() {
+    return col;
+  }
 
 
 }

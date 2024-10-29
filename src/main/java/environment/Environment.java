@@ -32,6 +32,7 @@ public class Environment {
   boolean addLifeForm(LifeForm lf, int row, int col) {
     if (row1 > row && col1 > col) {
       cells[row][col].addLifeForm(lf);
+      lf.setLocation(row, col);
       return true;
     }
     return false;
