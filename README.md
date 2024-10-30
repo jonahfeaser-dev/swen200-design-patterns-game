@@ -1,4 +1,4 @@
-# Lab 4 Description
+# Lab 6 Description
 
 Please write a brief description here.
 
@@ -22,7 +22,7 @@ Answer: Once or twice after class, and we will have a group chat to update each 
 
 **How will work be divided among team members?**
 
-Answer: Code and paperwork will be divided evenly.
+Answer: Amanda will be person B, Madison will be person C, Jonah will be person D
 
 (Besides coding, tasks include printing the code and the sheets, etc.)
 
