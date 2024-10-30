@@ -48,10 +48,4 @@ Answer: Using the following table
 
 # Team Meeting Log
 
-Please also include the in-class meetings. A team MUST meet at least twice out
-of class.
-
-| Meeting # | When          | Where   | Attendees | Note                                                                                                                         |
-|-----------|---------------|---------|-----------|------------------------------------------------------------------------------------------------------------------------------|
-| 1         | 10/24,2pm-3pm | MCT 162 | Everyone  | Split up the lab and determined deadlines                                                                                    |
-| 2         | 10/29 1pm-2pm | MCT 162 | Everyone  | Discussed any problems we were having and fixing<br/>them together. Talked about things we need to do before<br/> submission |
+https://docs.google.com/document/d/1JfRq4qXurSZ4DWRqV5H6BDHZ9SkOZ-ZqtOYymUVfgZg/edit?tab=t.0
