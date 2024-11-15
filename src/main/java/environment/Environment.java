@@ -1,11 +1,17 @@
 package environment;
 
 import exceptions.EnvironmentException;
+import gameplay.EnvironmentObserver;
+import gameplay.EnvironmentSubject;
+import gui.GUI;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
-public class Environment {
+public class Environment implements EnvironmentSubject {
 
+  private EnvironmentObserver observer;
+  public int focusRow;
+  public int focusCol;
   private Cell[][] cells;
   private int lastRow;
   private int lastCol;
@@ -14,6 +20,7 @@ public class Environment {
   private Environment(int rows, int col) {
     lastRow = rows;
     lastCol = col;
+    observer = null;
 
     cells = new Cell[rows][col];
     for (int i = 0; i < rows; i++) {
@@ -43,7 +50,7 @@ public class Environment {
    * @param col the column you want to add it to.
    * @return true if the lf is added, false if not.
    */
-  boolean addLifeForm(LifeForm lf, int row, int col) {
+  public boolean addLifeForm(LifeForm lf, int row, int col) {
     if (lastRow > row && lastCol > col) {
       cells[row][col].addLifeForm(lf);
       lf.setLocation(row, col);
@@ -69,7 +76,7 @@ public class Environment {
    * @param col column number.
    * @return the life form or null if there is no life form.
    */
-  LifeForm getLifeForm(int row, int col) {
+  public LifeForm getLifeForm(int row, int col) {
     if (lastRow > row && lastCol > col) {
       return cells[row][col].getLifeForm();
     }
@@ -193,5 +200,31 @@ public class Environment {
   }
 
 
+  @Override
+  public void addObserver(EnvironmentObserver observer) {
 
+    this.observer = observer;
+
+  }
+
+  @Override
+  public void removeObserver(EnvironmentObserver observer) {
+
+    if (this.observer == observer) {
+      this.observer = null;
+    }
+  }
+
+  @Override
+  public void notifyObservers(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {
+
+    if (observer != null) {
+      observer.updateCell(focusRow, focusCol, lf, weapon1, weapon2);
+    }
+  }
+
+  public void setGameBoardState(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {
+
+    notifyObservers(row, col, lf, weapon1, weapon2);
+  }
 }

@@ -12,11 +12,11 @@ public class Alien extends LifeForm implements TimerObserver {
   private int maxLifePoints;
   private int recoveryRate;
 
-  Alien(String name, int life) throws RecoveryRateException {
+  public Alien(String name, int life) throws RecoveryRateException {
     this(name, life, null, 0);
   }
 
-  Alien(String name, int life, RecoveryBehavior rb) throws RecoveryRateException {
+  public Alien(String name, int life, RecoveryBehavior rb) throws RecoveryRateException {
     this(name, life, rb, 0);
   }
 
@@ -24,7 +24,7 @@ public class Alien extends LifeForm implements TimerObserver {
     currentLifePoints = recoveryBehavior.calculateRecovery(getCurrentLifePoints(), maxLifePoints);
   }
 
-  Alien(String name, int life, RecoveryBehavior rb, int rate) throws RecoveryRateException {
+  public Alien(String name, int life, RecoveryBehavior rb, int rate) throws RecoveryRateException {
     super(name, life, 10);
     recoveryRate = rate;
     this.maxLifePoints = life;
@@ -47,7 +47,7 @@ public class Alien extends LifeForm implements TimerObserver {
     recoveryRate = rate;
   }
 
-  int getRecoveryRate() {
+  public int getRecoveryRate() {
     return recoveryRate;
   }
 

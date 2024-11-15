@@ -3,12 +3,12 @@ package lifeform;
 public class Human extends LifeForm {
   int armorPoints;
 
-  Human(String name, int life, int armor) {
+  public Human(String name, int life, int armor) {
     super(name, life, 5);
     this.armorPoints = armor;
   }
 
-  int getArmorPoints() {
+  public int getArmorPoints() {
     if (armorPoints > 0) {
       return armorPoints;
     }

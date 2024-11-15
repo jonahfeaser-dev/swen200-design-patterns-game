@@ -8,6 +8,7 @@ import weapon.Weapon;
 public abstract class LifeForm {
   private String myName;
   protected int currentLifePoints;
+  protected int maxLifePoints;
   int attackStrength;
   Weapon primaryWeapon;
   protected int row = -1;
@@ -32,6 +33,7 @@ public abstract class LifeForm {
     myName = name;
     currentLifePoints = points;
     attackStrength = attack;
+    maxLifePoints = points;
   }
 
   /**
@@ -41,6 +43,13 @@ public abstract class LifeForm {
     return myName;
   }
 
+  /**
+   * Madison
+   * @return max life pts.
+   */
+  public int getMaxLifePoints() {
+    return maxLifePoints;
+  }
   /**
    * @return amount of life points
    */
@@ -167,6 +176,18 @@ public abstract class LifeForm {
    */
   public int getCol() {
     return col;
+  }
+
+
+  /**
+   * Madison
+   * @return the weapon the LF currently has
+   */
+  public Weapon getWeapon() {
+    if (hasWeapon()) {
+      return primaryWeapon;
+    }
+    return null;
   }
 
 
