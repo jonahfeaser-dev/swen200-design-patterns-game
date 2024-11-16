@@ -1416,7 +1416,6 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       Invoker inv = builder.loadCommands();
       
       gui.initializeEnvironment();
-      
 
     } catch (RecoveryRateException e) {
       // TODO Auto-generated catch block

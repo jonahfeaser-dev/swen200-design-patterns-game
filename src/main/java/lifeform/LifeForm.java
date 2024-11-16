@@ -191,5 +191,9 @@ public abstract class LifeForm {
   }
 
 
+  //needs built
+  public LifeForm getDirection() {
+    return null;
+  }
 }
 
