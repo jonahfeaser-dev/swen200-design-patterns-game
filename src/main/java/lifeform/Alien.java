@@ -29,6 +29,7 @@ public class Alien extends LifeForm implements TimerObserver {
     recoveryRate = rate;
     this.maxLifePoints = life;
     this.recoveryBehavior = rb;
+    maxSpeed = 2;
     if (recoveryRate < 0) {
       throw new RecoveryRateException("recoveryRate is negative");
     }
@@ -39,7 +40,7 @@ public class Alien extends LifeForm implements TimerObserver {
     maxLifePoints = maxLife;
   }
 
-  int getMaxLifePoints() {
+  public int getMaxLifePoints() {
     return maxLifePoints;
   }
 

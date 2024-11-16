@@ -1,6 +1,9 @@
 package environment;
 
 import exceptions.EnvironmentException;
+import exceptions.RecoveryRateException;
+import lifeform.Alien;
+import lifeform.Human;
 import lifeform.LifeForm;
 
 import lifeform.MockLifeForm;
@@ -17,7 +20,56 @@ import static org.junit.Assert.*;
  * Author Madison
  */
 public class TestEnvironment {
+  @Test
+  public void testMoveHuman() {
+    Environment e = Environment.getEnvironment(10, 10);
+    Human human = new Human("Bobby", 5,5);
+    e.addLifeForm(human, 5,5);
+    human.setDirection("West");
+    e.moveLifeForm(human);
+    assertEquals(human, e.getLifeForm(5,2));
+    human.setDirection("East");
+    e.moveLifeForm(human);
+    assertEquals(human, e.getLifeForm(5,5));
+    e.moveLifeForm(human);
+    e.moveLifeForm(human);
+    assertEquals(human, e.getLifeForm(5,8));
+    human.setDirection("South");
+    e.moveLifeForm(human);
+    e.moveLifeForm(human);
+    assertEquals(human, e.getLifeForm(8,8));
+    human.setDirection("North");
+    e.moveLifeForm(human);
+    e.moveLifeForm(human);
+    e.moveLifeForm(human);
+    assertEquals(human, e.getLifeForm(2,8));
+  }
+  @Test
+  public void testMoveAlien() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    alien.setDirection("West");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,3));
+    alien.setDirection("East");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,5));
+    e.moveLifeForm(alien);
+    e.moveLifeForm(alien);
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,9));
+  }
 
+  @Test
+  public void testMove1() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(3,5));
+  }
+  //lab5
   @Before
   public void setUp() throws Exception {
     Environment.resetSingleton();
