@@ -6,6 +6,7 @@ public class Human extends LifeForm {
   public Human(String name, int life, int armor) {
     super(name, life, 5);
     this.armorPoints = armor;
+    maxSpeed = 3;
   }
 
   public int getArmorPoints() {

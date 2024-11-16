@@ -11,6 +11,8 @@ public abstract class LifeForm {
   protected int maxLifePoints;
   int attackStrength;
   Weapon primaryWeapon;
+  int maxSpeed;
+  String currentDirection;
   protected int row = -1;
   protected int col = -1;
 
@@ -34,6 +36,7 @@ public abstract class LifeForm {
     currentLifePoints = points;
     attackStrength = attack;
     maxLifePoints = points;
+    currentDirection = "North";
   }
 
   /**
@@ -190,10 +193,22 @@ public abstract class LifeForm {
     return null;
   }
 
+  public int getMaxSpeed(){
+    return maxSpeed;
+  }
+
+  public String getDirection() {
+    return currentDirection;
+  }
+
+  public void setDirection(String direction) {
+    currentDirection = direction;
+  }
 
   //needs built
   public LifeForm getDirection() {
     return null;
   }
 }
+
 

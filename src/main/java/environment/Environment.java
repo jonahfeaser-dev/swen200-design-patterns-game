@@ -227,4 +227,31 @@ public class Environment implements EnvironmentSubject {
 
     notifyObservers(row, col, lf, weapon1, weapon2);
   }
+
+  public void moveLifeForm(LifeForm lf) {
+    int row = lf.getRow();
+    int col = lf.getCol();
+    int targetRow = row;
+    int targetCol = col;
+
+    switch(lf.getDirection()) {
+      case "North":
+        targetRow -= lf.getMaxSpeed();
+        break;
+      case "South":
+        targetRow += lf.getMaxSpeed();
+        break;
+      case "East":
+        targetCol += lf.getMaxSpeed();
+        break;
+      case "West":
+        targetCol -= lf.getMaxSpeed();
+        break;
+    }
+
+    if((targetRow >= 0 && targetCol >= 0) && (targetRow < lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
+      removeLifeForm(row, col);
+      addLifeForm(lf, targetRow, targetCol);
+    }
+  }
 }
