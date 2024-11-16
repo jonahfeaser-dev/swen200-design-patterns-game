@@ -20,7 +20,7 @@ public class InvokerBuilder extends JFrame{
   }
 
   public Invoker loadCommands() {
-    return null;
+
   }
 }
 

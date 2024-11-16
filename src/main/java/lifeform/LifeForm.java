@@ -205,10 +205,6 @@ public abstract class LifeForm {
     currentDirection = direction;
   }
 
-  //needs built
-  public LifeForm getDirection() {
-    return null;
-  }
 }
 
 

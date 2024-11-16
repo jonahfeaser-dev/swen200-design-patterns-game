@@ -40,7 +40,7 @@ public class Alien extends LifeForm implements TimerObserver {
     maxLifePoints = maxLife;
   }
 
-  public int getMaxLifePoints() {
+  int getMaxLifePoints() {
     return maxLifePoints;
   }
 

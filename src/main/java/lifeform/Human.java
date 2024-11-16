@@ -33,9 +33,4 @@ public class Human extends LifeForm {
       currentLifePoints = 0;
     }
   }
-
-  //needs built
-  public void setDirection(String direction) {
-
-  }
 }
