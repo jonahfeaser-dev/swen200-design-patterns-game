@@ -1,7 +1,9 @@
 package command;
 
-public class MockCommand {
+public interface MockCommand {
 
+  void execute();
+  /*
   private boolean executed = false;
 
   public void execute() {
@@ -15,4 +17,6 @@ public class MockCommand {
   public void reset() {
     executed = false;
   }
+
+   */
 }

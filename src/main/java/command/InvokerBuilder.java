@@ -20,7 +20,9 @@ public class InvokerBuilder extends JFrame{
   }
 
   public Invoker loadCommands() {
-    return null;
+    this.setButton(0, new ConcreteCommand1());
+    this.setButton(1, new ConcreteCommand2());
+    return controller;
   }
 }
 

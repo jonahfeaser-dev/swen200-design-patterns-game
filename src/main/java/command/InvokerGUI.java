@@ -13,6 +13,15 @@ public class InvokerGUI {
     this.controller = controller; // pass the build controller to the GUI
   }
 
+  /*
+  public void actionPerformed(ActionEvent e) {
+    String commandName = e.getActionCommand();
+    int buttonIndex = Integer.parseInt(commandName);
+    controller.pressButton(buttonIndex);
+  }
+
+   */
+
   public void createControllerGUI(){
     JFrame frame = new JFrame("Controller");
     frame.setLayout(new GridLayout(4,2));
@@ -26,7 +35,7 @@ public class InvokerGUI {
     };
 
     for(int i = 0; i < 8; i++) {
-      JButton button = new JButton("Button " + (i + 1));
+      JButton button = new JButton("Button" + (i+1));
       button.setActionCommand(String.valueOf(i));
       button.addActionListener(buttonListener);
       frame.add(button);
@@ -36,5 +45,13 @@ public class InvokerGUI {
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.setVisible(true);
 
+  }
+
+  public void startGUI() {
+    SwingUtilities.invokeLater(new Runnable() {
+      public void run() {
+        createControllerGUI();
+      }
+    });
   }
 }

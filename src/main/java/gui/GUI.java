@@ -23,6 +23,7 @@ import javax.swing.JPanel;
 
 import command.Invoker;
 import command.InvokerBuilder;
+import command.InvokerGUI;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
 import weapon.Attachment;
@@ -1413,10 +1414,12 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       GUI gui = new GUI();
       e.addObserver(gui);
       InvokerBuilder builder = new InvokerBuilder();
-      Invoker inv = builder.loadCommands();
-      
+      builder.loadCommands();
+      Invoker controller = builder.build();
+      InvokerGUI invGUI = new InvokerGUI(controller);
+
+      invGUI.startGUI();
       gui.initializeEnvironment();
-      
 
     } catch (RecoveryRateException e) {
       // TODO Auto-generated catch block
