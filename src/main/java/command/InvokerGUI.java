@@ -13,45 +13,55 @@ public class InvokerGUI {
     this.controller = controller; // pass the build controller to the GUI
   }
 
-  /*
-  public void actionPerformed(ActionEvent e) {
-    String commandName = e.getActionCommand();
-    int buttonIndex = Integer.parseInt(commandName);
-    controller.pressButton(buttonIndex);
-  }
-
-   */
-
   public void createControllerGUI(){
-    JFrame frame = new JFrame("Controller");
-    frame.setLayout(new GridLayout(4,2));
+    JFrame frame = new JFrame("Game Controller");
+    frame.setLayout(new GridBagLayout());
+    GridBagConstraints c = new GridBagConstraints();
 
-    ActionListener buttonListener = new ActionListener() {
-      public void actionPerformed(ActionEvent e) {
-        String commandName = e.getActionCommand();
-        int buttonIndex = Integer.parseInt(commandName);
-        controller.pressButton(buttonIndex);
-      }
-    };
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.insets = new Insets(5,5,5,5);
 
-    for(int i = 0; i < 8; i++) {
-      JButton button = new JButton("Button" + (i+1));
-      button.setActionCommand(String.valueOf(i));
-      button.addActionListener(buttonListener);
-      frame.add(button);
-    }
+    c.gridx = 1; c.gridy = 0;
+    frame.add(createButton("North", 2), c);
 
-    frame.setSize(300,300);
+    c.gridx = 0; c.gridy = 1;
+    frame.add(createButton("West", 0), c);
+
+    c.gridx = 1; c.gridy = 2;
+    frame.add(createButton("South", 3), c);
+
+    c.gridx = 2; c.gridy = 1;
+    frame.add(createButton("East", 1), c);
+
+    c.gridx = 1; c.gridy = 1;
+    frame.add(createButton("Move", 4), c);
+
+    c.gridx = 3; c.gridy = 1;
+    frame.add(createButton("PickUp", 5), c);
+
+    c.gridx = 4; c.gridy = 0;
+    frame.add(createButton("Reload", 6), c);
+
+    c.gridx = 5; c.gridy = 1;
+    frame.add(createButton("Drop", 7), c);
+
+    c.gridx = 4; c.gridy = 2;
+    frame.add(createButton("Attack", 8), c);
+
+    frame.setSize(500,400);
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.setVisible(true);
 
   }
 
+  private JButton createButton(String label, int commandIndex){
+    JButton button = new JButton(label);
+    button.setActionCommand(String.valueOf(commandIndex));
+    button.addActionListener(e -> controller.pressButton(commandIndex));
+    return button;
+  }
+
   public void startGUI() {
-    SwingUtilities.invokeLater(new Runnable() {
-      public void run() {
-        createControllerGUI();
-      }
-    });
+    SwingUtilities.invokeLater(this::createControllerGUI);
   }
 }
