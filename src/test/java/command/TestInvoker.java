@@ -14,8 +14,8 @@ public class TestInvoker {
   @Test
   public void testAssignCommands() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new MockCommand();
-    MockCommand mockCommand2 = new MockCommand();
+    MockCommand mockCommand1 = new ConcreteCommand1();
+    MockCommand mockCommand2 = new ConcreteCommand2();
 
     controller.setCommand(0, mockCommand1);
     controller.setCommand(1, mockCommand2);
@@ -32,8 +32,8 @@ public class TestInvoker {
   @Test
   public void testExecuteCommand() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new MockCommand();
-    MockCommand mockCommand2 = new MockCommand();
+    MockCommand mockCommand1 = new ConcreteCommand1();
+    MockCommand mockCommand2 = new ConcreteCommand2();
 
     controller.setCommand(0, mockCommand1);
     controller.setCommand(1, mockCommand2);
@@ -53,8 +53,8 @@ public class TestInvoker {
   @Test
   public void testMultipleCommandExecution() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new MockCommand();
-    MockCommand mockCommand2 = new MockCommand();
+    MockCommand mockCommand1 = new ConcreteCommand1();
+    MockCommand mockCommand2 = new ConcreteCommand2();
 
     controller.setCommand(0, mockCommand1);
     controller.setCommand(1, mockCommand2);
@@ -78,7 +78,7 @@ public class TestInvoker {
   @Test
   public void testInvalidButton() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new MockCommand();
+    MockCommand mockCommand1 = new ConcreteCommand1();
 
     controller.setCommand(0, mockCommand1);
     controller.pressButton(10);
@@ -93,7 +93,7 @@ public class TestInvoker {
   @Test
   public void testCommandNotAssigned() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new MockCommand();
+    MockCommand mockCommand1 = new ConcreteCommand1();
 
     controller.pressButton(0);
     assertFalse(mockCommand1.isExecuted());

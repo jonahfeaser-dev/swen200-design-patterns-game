@@ -3,6 +3,10 @@ package command;
 public interface MockCommand {
 
   void execute();
+
+  public boolean isExecuted();
+
+  public void reset();
   /*
   private boolean executed = false;
 
