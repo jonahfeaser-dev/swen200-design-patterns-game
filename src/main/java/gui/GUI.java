@@ -151,21 +151,26 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     descr.add(legendArray[4][1]);
 
     // two weapons only, then remove first
+
+
+    //test & works, removed for layotu clarity
     /*
-     * test & works, removed for layotu clarity temp = createEmptyCell(); temp =
-     * addFirstWeapon(temp, 0); temp = addSecondWeapon(temp, 2); temp =
-     * removeFirstWeapon(temp); legendArray[5][0] = new JLabel(temp);
-     * icons.add(legendArray[5][0]); legendArray[5][1] = new
-     * JLabel("<html>had two weapons. #1 removed. #2 with two attachments</html>");
-     * descr.add(legendArray[5][1]);
-     * 
-     * //two weapons only, then remove second temp = createEmptyCell(); temp =
-     * addFirstWeapon(temp, 0); temp = addSecondWeapon(temp, 2); temp =
-     * removeSecondWeapon(temp); legendArray[6][0] = new JLabel(temp);
-     * icons.add(legendArray[6][0]); legendArray[6][1] = new
-     * JLabel("<html>had two weapons. #1 with no attachments. #2 removed</html>");
-     * descr.add(legendArray[6][1]);
+     temp = createEmptyCell(); temp =
+     addFirstWeapon(temp, 0); temp = addSecondWeapon(temp, 2); temp =
+     removeFirstWeapon(temp); legendArray[5][0] = new JLabel(temp);
+     icons.add(legendArray[5][0]); legendArray[5][1] = new
+     JLabel("<html>had two weapons. #1 removed. #2 with two attachments</html>");
+     descr.add(legendArray[5][1]);
+
+     //two weapons only, then remove second temp = createEmptyCell(); temp =
+     addFirstWeapon(temp, 0); temp = addSecondWeapon(temp, 2); temp =
+     removeSecondWeapon(temp); legendArray[6][0] = new JLabel(temp);
+     icons.add(legendArray[6][0]); legendArray[6][1] = new
+     JLabel("<html>had two weapons. #1 with no attachments. #2 removed</html>");
+     descr.add(legendArray[6][1]);
+
      */
+
 
     // an alien with no weapons, two weapons in the cell
     LifeForm tempAlien = new Alien("Test Alien", 10);
@@ -1417,6 +1422,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       builder.loadCommands();
       Invoker controller = builder.build();
       InvokerGUI invGUI = new InvokerGUI(controller);
+      //Pistol mw = new Pistol();
+      //e.addWeapon(mw,1,1);
 
       invGUI.startGUI();
       gui.initializeEnvironment();

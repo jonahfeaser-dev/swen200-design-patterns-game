@@ -4,9 +4,22 @@ public class Invoker {
 
   private MockCommand[] commands;
 
+  /*
+  private Command reloadCommand;
+  private Command turnNorthCommand;
+  private Command turnSouthCommand;
+  private Command moveCommand;
+  private Command attackCommand;
+  private Command dropCommand;
+  private Command acquireCommand;
+  private Command turnEastCommand;
+  private Command turnWestCommand;
+
+   */
+
 
   public Invoker(){
-    commands = new MockCommand[8]; //8 buttons on the remote
+    commands = new MockCommand[9]; //8 buttons on the remote
   }
 
   /**
@@ -46,7 +59,7 @@ public class Invoker {
    */
   public MockCommand getCommand(int index) {
 
-    if (index >= 0 && index < 8) {
+    if (index >= 0 && index < commands.length) {
       return commands[index];
     }
     return null;
