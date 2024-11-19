@@ -87,7 +87,7 @@ public class TestInvoker {
   @Test
   public void testCommandNotAssigned() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new ConcreteCommand1();
+    Command mockCommand1 = new MoveCommand();
 
     controller.pressButton(0);
     assertFalse(mockCommand1.isExecuted());

@@ -28,6 +28,11 @@ public class TurnCommand implements Command {
     public boolean isExecuted() {
       return executed;
     }
+
+    @Override
+    public void reset() {
+      executed = false;
+    }
   };
 
   Command TurnEastCommand = new Command() {
@@ -38,6 +43,11 @@ public class TurnCommand implements Command {
 
     public boolean isExecuted() {
       return executed;
+    }
+
+    @Override
+    public void reset() {
+      executed = false;
     }
   };
 
@@ -50,6 +60,11 @@ public class TurnCommand implements Command {
     public boolean isExecuted() {
       return executed;
     }
+
+    @Override
+    public void reset() {
+      executed = false;
+    }
   };
 
   Command TurnSouthCommand = new Command() {
@@ -60,6 +75,11 @@ public class TurnCommand implements Command {
 
     public boolean isExecuted() {
       return executed;
+    }
+
+    @Override
+    public void reset() {
+      executed = false;
     }
   };
 
@@ -82,5 +102,10 @@ public class TurnCommand implements Command {
         System.out.println("Turn South");
         break;
     }
+  }
+
+  @Override
+  public void reset() {
+    executed = false;
   }
 }

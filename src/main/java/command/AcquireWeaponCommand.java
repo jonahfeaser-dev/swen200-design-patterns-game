@@ -1,7 +1,6 @@
 package command;
 
 import lifeform.Human;
-import lifeform.LifeForm;
 
 public class AcquireWeaponCommand implements Command {
 
@@ -9,6 +8,16 @@ public class AcquireWeaponCommand implements Command {
 
 
   public void execute() {
+
+  }
+
+  @Override
+  public boolean isExecuted() {
+    return true;
+  }
+
+  @Override
+  public void reset() {
 
   }
 }
