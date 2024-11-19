@@ -8,5 +8,4 @@ public interface Command {
   public void execute();
 
   boolean isExecuted();
-  
 }
