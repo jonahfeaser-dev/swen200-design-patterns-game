@@ -6,4 +6,7 @@ import lifeform.LifeForm;
 public interface Command {
 
   public void execute();
+
+  boolean isExecuted();
+  
 }

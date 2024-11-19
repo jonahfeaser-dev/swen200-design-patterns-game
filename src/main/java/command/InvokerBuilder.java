@@ -10,7 +10,7 @@ public class InvokerBuilder extends JFrame{
     controller = new Invoker();
   }
 
-  public InvokerBuilder setButton(int button, MockCommand cmd){
+  public InvokerBuilder setButton(int button, Command cmd){
     controller.setCommand(button, cmd);
     return this;
   }
@@ -32,8 +32,15 @@ public class InvokerBuilder extends JFrame{
       8 - Attack
    */
   public Invoker loadCommands() {
-    this.setButton(6, new ConcreteCommand1());
-    this.setButton(7, new ConcreteCommand2());
+    this.setButton(0, new TurnCommand(0));
+    this.setButton(1, new TurnCommand(1));
+    this.setButton(2, new TurnCommand(2));
+    this.setButton(3, new TurnCommand(3));
+    this.setButton(4, new MoveCommand());
+    this.setButton(5, new AcquireWeaponCommand());
+    this.setButton(6, new ReloadCommand());
+    this.setButton(7, new DropWeaponCommand());
+    this.setButton(8, new AttackCommand());
     return controller;
   }
 }

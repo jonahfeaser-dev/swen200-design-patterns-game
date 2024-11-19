@@ -2,7 +2,7 @@ package command;
 
 public class Invoker {
 
-  private MockCommand[] commands;
+  private Command[] commands;
 
 
   private ReloadCommand reloadCommand;
@@ -19,7 +19,7 @@ public class Invoker {
 
 
   public Invoker(){
-    commands = new MockCommand[9]; //8 buttons on the remote
+    commands = new Command[9]; //8 buttons on the remote
   }
 
   /**
@@ -27,7 +27,7 @@ public class Invoker {
    * @param button assigns command to a button
    * @param cmd the command being set
    */
-  public void setCommand(int button, MockCommand cmd) {
+  public void setCommand(int button, Command cmd) {
     if (button >= 0 && button < commands.length) {
       commands[button] = cmd;
     } else {
@@ -57,7 +57,7 @@ public class Invoker {
    * @param index of the button in the array
    * @return the Command.
    */
-  public MockCommand getCommand(int index) {
+  public Command getCommand(int index) {
 
     if (index >= 0 && index < commands.length) {
       return commands[index];

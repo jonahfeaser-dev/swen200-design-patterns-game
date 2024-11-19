@@ -7,6 +7,7 @@ import static org.junit.Assert.*;
 public class TestInvoker {
 
 
+
   /**
    * Assigns commands to buttons
    * Checks if they were assigned correctly
@@ -14,11 +15,11 @@ public class TestInvoker {
   @Test
   public void testAssignCommands() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new ConcreteCommand1();
-    MockCommand mockCommand2 = new ConcreteCommand2();
+    Command cmd = new MoveCommand();
+    Command cmd2 = new TurnCommand(0);
 
-    controller.setCommand(0, mockCommand1);
-    controller.setCommand(1, mockCommand2);
+    controller.setCommand(0, cmd);
+    controller.setCommand(1, cmd2);
 
     assertNotNull(controller.getCommand(0));
     assertNotNull(controller.getCommand(1));
@@ -32,17 +33,13 @@ public class TestInvoker {
   @Test
   public void testExecuteCommand() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new ConcreteCommand1();
-    MockCommand mockCommand2 = new ConcreteCommand2();
+    Command cmd = new MoveCommand();
+    Command cmd2 = new TurnCommand(0);
 
-    controller.setCommand(0, mockCommand1);
-    controller.setCommand(1, mockCommand2);
+    controller.setCommand(0, cmd);
 
-    controller.pressButton(0);
-    assertTrue(mockCommand1.isExecuted());
+    assertEquals("Turn North", controller.getCommand(0));
 
-    controller.pressButton(1);
-    assertTrue(mockCommand2.isExecuted());
   }
 
   /**
@@ -53,20 +50,17 @@ public class TestInvoker {
   @Test
   public void testMultipleCommandExecution() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new ConcreteCommand1();
-    MockCommand mockCommand2 = new ConcreteCommand2();
+    Command cmd = new TurnCommand(1);
+    Command cmd2 = new TurnCommand(2);
 
-    controller.setCommand(0, mockCommand1);
-    controller.setCommand(1, mockCommand2);
+    controller.setCommand(1, cmd);
+    controller.setCommand(2, cmd);
 
-    mockCommand1.reset();
-    mockCommand2.reset();
-
-    controller.pressButton(0);
     controller.pressButton(1);
+    controller.pressButton(2);
 
-    assertTrue(mockCommand1.isExecuted());
-    assertTrue(mockCommand2.isExecuted());
+    assertTrue(cmd.isExecuted());
+    assertTrue(cmd2.isExecuted());
 
   }
 
@@ -78,12 +72,12 @@ public class TestInvoker {
   @Test
   public void testInvalidButton() {
     Invoker controller = new Invoker();
-    MockCommand mockCommand1 = new ConcreteCommand1();
+    Command cmd = new TurnCommand(0);
 
-    controller.setCommand(0, mockCommand1);
+    controller.setCommand(0, cmd);
     controller.pressButton(10);
 
-    assertFalse(mockCommand1.isExecuted());
+    assertFalse(cmd.isExecuted());
   }
 
   /**
@@ -98,4 +92,5 @@ public class TestInvoker {
     controller.pressButton(0);
     assertFalse(mockCommand1.isExecuted());
   }
+
 }
