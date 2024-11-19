@@ -6,14 +6,32 @@ public class TurnCommand implements Command {
 
   Human bob = new Human("Bob", 10, 10);
   String direction;
-  public TurnCommand(String direction) {
-    this.direction = direction;
-  }
 
-  public void execute() {}
+  int command;
+
+  public TurnCommand(int button) {
+    command = button;
+  }
 
   Command TurnWestCommand = () -> {bob.setDirection("West");};
   Command TurnEastCommand = () -> {bob.setDirection("East");};
   Command TurnNorthCommand = () -> {bob.setDirection("North");};
   Command TurnSouthCommand = () -> {bob.setDirection("South");};
+
+  public void execute() {
+    switch (command) {
+      case 0:
+        TurnWestCommand.execute();
+        break;
+      case 1:
+        TurnEastCommand.execute();
+        break;
+      case 2:
+        TurnNorthCommand.execute();
+        break;
+      case 3:
+        TurnSouthCommand.execute();
+        break;
+    }
+  }
 }
