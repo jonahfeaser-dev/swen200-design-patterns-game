@@ -1,7 +1,6 @@
 package command;
 
 import lifeform.Human;
-import lifeform.LifeForm;
 import weapon.Weapon;
 
 public class ReloadCommand implements Command {
@@ -14,5 +13,15 @@ public class ReloadCommand implements Command {
       weapon.reload();
     }
     System.out.println("Weapon Reloaded");
+  }
+
+  @Override
+  public boolean isExecuted() {
+    return false;
+  }
+
+  @Override
+  public void reset() {
+
   }
 }
