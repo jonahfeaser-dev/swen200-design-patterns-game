@@ -19,9 +19,21 @@ public class InvokerBuilder extends JFrame{
     return controller;
   }
 
+  /*
+      button Index mapping
+      0 - West
+      1 - East
+      2 - North
+      3 - South
+      4 - Move
+      5 - Pick Up
+      6 - Reload
+      7 - Drop
+      8 - Attack
+   */
   public Invoker loadCommands() {
-    this.setButton(0, new ConcreteCommand1());
-    this.setButton(1, new ConcreteCommand2());
+    this.setButton(6, new ConcreteCommand1());
+    this.setButton(7, new ConcreteCommand2());
     return controller;
   }
 }

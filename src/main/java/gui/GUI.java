@@ -24,6 +24,7 @@ import javax.swing.JPanel;
 import command.Invoker;
 import command.InvokerBuilder;
 import command.InvokerGUI;
+import command.ReloadCommand;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
 import weapon.Attachment;
@@ -428,7 +429,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     icon.paintIcon(null, drawer, 0, 0);
 
     // set the fill color to white
-    drawer.setColor(white);
+    drawer.setColor(Color.green);
     // fill the Alien icon
     drawer.fillOval(GRID_SIZE / 4, GRID_SIZE / 4, LIFEFORM_SIZE, LIFEFORM_SIZE);
 
@@ -827,6 +828,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
    * without Weapons The Weapons are placed randomly and are generated with random
    * attachments
    */
+
   private void initializeEnvironment() {
     ImageIcon tempIcon;
 
@@ -836,7 +838,6 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     Human h4 = new Human("Human4", 30, 8);
 
     Human[] hArray = { h1, h2, h3, h4 };
-
     boolean placed = false;
     // add humans to random locations
     int randRow = (int) (Math.random() * ROWS);

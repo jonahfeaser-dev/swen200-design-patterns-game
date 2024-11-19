@@ -9,12 +9,12 @@ public class ConcreteCommand2 implements MockCommand {
     isExecuted = true;
   }
 
-  @Override
+
   public boolean isExecuted() {
     return isExecuted;
   }
 
-  @Override
+
   public void reset() {
     isExecuted = false;
   }

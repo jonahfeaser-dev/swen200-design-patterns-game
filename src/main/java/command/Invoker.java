@@ -4,8 +4,8 @@ public class Invoker {
 
   private MockCommand[] commands;
 
-  /*
-  private Command reloadCommand;
+
+  private ReloadCommand reloadCommand;
   private Command turnNorthCommand;
   private Command turnSouthCommand;
   private Command moveCommand;
@@ -15,7 +15,7 @@ public class Invoker {
   private Command turnEastCommand;
   private Command turnWestCommand;
 
-   */
+
 
 
   public Invoker(){
