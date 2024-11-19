@@ -33,12 +33,13 @@ public class TestInvoker {
   @Test
   public void testExecuteCommand() {
     Invoker controller = new Invoker();
-    Command cmd = new MoveCommand();
-    Command cmd2 = new TurnCommand(0);
+    Command cmd = new TurnCommand(0);
 
     controller.setCommand(0, cmd);
 
-    assertEquals("Turn North", controller.getCommand(0));
+    assertEquals(cmd, controller.getCommand(0));
+    cmd.execute();
+    assertTrue(cmd.isExecuted());
 
   }
 
@@ -54,7 +55,7 @@ public class TestInvoker {
     Command cmd2 = new TurnCommand(2);
 
     controller.setCommand(1, cmd);
-    controller.setCommand(2, cmd);
+    controller.setCommand(2, cmd2);
 
     controller.pressButton(1);
     controller.pressButton(2);
