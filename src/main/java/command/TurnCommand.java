@@ -5,7 +5,8 @@ import lifeform.Human;
 public class TurnCommand implements Command {
 
   Human bob = new Human("Bob", 10, 10);
-  String direction;
+
+  boolean executed = false;
 
   int command;
 
@@ -13,10 +14,54 @@ public class TurnCommand implements Command {
     command = button;
   }
 
-  Command TurnWestCommand = () -> {bob.setDirection("West");};
-  Command TurnEastCommand = () -> {bob.setDirection("East");};
-  Command TurnNorthCommand = () -> {bob.setDirection("North");};
-  Command TurnSouthCommand = () -> {bob.setDirection("South");};
+  public boolean isExecuted() {
+    return executed;
+  }
+
+  Command TurnWestCommand = new Command() {
+
+    public void execute() {
+      bob.setDirection("West");
+      executed = true;
+    }
+
+    public boolean isExecuted() {
+      return executed;
+    }
+  };
+
+  Command TurnEastCommand = new Command() {
+    public void execute() {
+      bob.setDirection("East");
+      executed = true;
+    }
+
+    public boolean isExecuted() {
+      return executed;
+    }
+  };
+
+  Command TurnNorthCommand = new Command() {
+    public void execute() {
+      bob.setDirection("North");
+      executed = true;
+    }
+
+    public boolean isExecuted() {
+      return executed;
+    }
+  };
+
+  Command TurnSouthCommand = new Command() {
+    public void execute() {
+      bob.setDirection("South");
+      executed = true;
+    }
+
+    public boolean isExecuted() {
+      return executed;
+    }
+  };
 
   public void execute() {
     switch (command) {
