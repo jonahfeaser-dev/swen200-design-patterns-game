@@ -22,15 +22,19 @@ public class TurnCommand implements Command {
     switch (command) {
       case 0:
         TurnWestCommand.execute();
+        System.out.println("Turn West");
         break;
       case 1:
         TurnEastCommand.execute();
+        System.out.println("Turn East");
         break;
       case 2:
         TurnNorthCommand.execute();
+        System.out.println("Turn North");
         break;
       case 3:
         TurnSouthCommand.execute();
+        System.out.println("Turn South");
         break;
     }
   }
