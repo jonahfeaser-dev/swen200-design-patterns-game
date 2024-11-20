@@ -105,4 +105,5 @@ public class TestCell {
     cell.removeLifeForm();
     assertNull(cell.getLifeForm());
   }
+
 }

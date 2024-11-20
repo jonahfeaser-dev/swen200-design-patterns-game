@@ -1,5 +1,6 @@
 package lifeform;
 
+import environment.Environment;
 import weapon.Weapon;
 
 /**
