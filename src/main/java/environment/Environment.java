@@ -1,26 +1,33 @@
 package environment;
 
 import exceptions.EnvironmentException;
+import gameboard.GameBoard;
 import gameplay.EnvironmentObserver;
 import gameplay.EnvironmentSubject;
 import gui.GUI;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Environment implements EnvironmentSubject {
 
-  private EnvironmentObserver observer;
+  private List<EnvironmentObserver> observers = new ArrayList<>();
+  //private EnvironmentObserver observer;
   public int focusRow;
   public int focusCol;
   private Cell[][] cells;
   private int lastRow;
   private int lastCol;
+  private int newRow;
+  private int newCol;
   private static Environment singleton;
 
   private Environment(int rows, int col) {
     lastRow = rows;
     lastCol = col;
-    observer = null;
+    //observer = null;
 
     cells = new Cell[rows][col];
     for (int i = 0; i < rows; i++) {
@@ -39,6 +46,13 @@ public class Environment implements EnvironmentSubject {
   public static Environment getEnvironment(int rows, int col) {
     if (singleton == null) {
       singleton = new Environment(rows, col);
+    }
+    return singleton;
+  }
+
+  public static Environment getInstance() {
+    if (singleton == null) {
+      throw new EnvironmentException("Environment has been initialized");
     }
     return singleton;
   }
@@ -204,23 +218,21 @@ public class Environment implements EnvironmentSubject {
   @Override
   public void addObserver(EnvironmentObserver observer) {
 
-    this.observer = observer;
+    observers.add(observer);
 
   }
 
   @Override
   public void removeObserver(EnvironmentObserver observer) {
 
-    if (this.observer == observer) {
-      this.observer = null;
-    }
+    observers.remove(observer);
   }
 
   @Override
   public void notifyObservers(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {
 
-    if (observer != null) {
-      observer.updateCell(focusRow, focusCol, lf, weapon1, weapon2);
+    for(EnvironmentObserver observer : observers){
+      observer.updateCell(row, col, lf, weapon1, weapon2);
     }
   }
 
@@ -229,6 +241,13 @@ public class Environment implements EnvironmentSubject {
     notifyObservers(row, col, lf, weapon1, weapon2);
   }
 
+  public int getNewRow(){
+    return newRow;
+  }
+
+  public int getNewCol(){
+    return newCol;
+  }
   public void moveLifeForm(LifeForm lf) {
     int row = lf.getRow();
     int col = lf.getCol();
@@ -251,8 +270,14 @@ public class Environment implements EnvironmentSubject {
     }
 
     if((targetRow >= 0 && targetCol >= 0) && (targetRow < lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
-      removeLifeForm(row, col);
-      addLifeForm(lf, targetRow, targetCol);
+      if(cells[targetRow][targetCol].getLifeForm() == null) {
+        removeLifeForm(row, col);
+        notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
+        addLifeForm(lf, targetRow, targetCol);
+        notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
+      }
     }
+    newRow = targetRow;
+    newCol = targetCol;
   }
 }

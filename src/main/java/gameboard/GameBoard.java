@@ -9,52 +9,56 @@ import weapon.Weapon;
 
 import javax.swing.*;
 
+import static gui.GUI.e;
+
 public class GameBoard implements EnvironmentObserver {
 
 
   private Cell[][] board;
   private LifeForm lifeform;
-  private int row;
-  private int col;
+  private static int row;
+  private static int col;
   private int currentRow;
   private int currentCol;
   private Weapon weapon1;
   private Weapon weapon2;
-  private JButton[][] mapArray;
-  private Environment environment;
-  private GameBoard gb;
+  private static JButton[][] mapArray;
+  private static Environment environment;
+  private static GameBoard singleton;
 
   public GameBoard() {
 
   }
-  public GameBoard(int rows, int cols, JButton[][] mapArray, Environment environment) {
+  private GameBoard(int rows, int cols, JButton[][] mapArray, Environment environment) {
     this.row = rows;
     this.col = cols;
     this.mapArray = mapArray;
     this.environment = environment;
-
-    this.board = new Cell[rows][cols];
+    this.board = new Cell[12][12];
     for (int r = 0; r < rows; r++) {
       for (int c = 0; c < cols; c++) {
         board[r][c] = new Cell();
       }
     }
 
-    /*
-    Environment env = Environment.getEnvironment(10,10);
-    env.addObserver(this);
-     */
   }
 
-  /*
-  public GameBoard getGameBoard() {
-    if (gb == null) {
-      gb = new GameBoard(row, col, mapArray, environment);
+
+  public static GameBoard getGameBoard(int rows, int cols, JButton[][] mapArray, Environment environment) {
+    if (singleton == null) {
+      singleton = new GameBoard(row, col, mapArray, environment);
     }
-    return gb;
+    return singleton;
   }
 
-   */
+  public static GameBoard getInstance() {
+    if (singleton == null) {
+      throw new IllegalStateException("Game board already initialized");
+    }
+    return singleton;
+  }
+
+
 
   public void setCurrentCell(int rows, int cols) {
     if (isValidCell(rows, cols)) {
@@ -65,29 +69,47 @@ public class GameBoard implements EnvironmentObserver {
     }
   }
 
-  public boolean isValidCell(int rows, int cols) {
-    return rows >= 0 && rows < row && cols >= 0 && cols < col;
+  public boolean isValidCell(int currRow, int currCol) {
+    return currRow >= 0 && currRow < row && currCol >= 0 && currCol < col;
   }
 
   public LifeForm getLifeform() {
-    if (isValidCell(currentRow, currentCol)) {
-      return board[currentRow][currentCol].getLifeForm();
-    }
-    return null;
+    int focusRow = environment.focusRow;
+    int focusCol = environment.focusCol;
+
+    //if (isValidCell(focusRow, focusCol)) {
+      //return environment.getLifeForm(focusRow, focusCol);
+    return board[focusRow][focusCol].getLifeForm();
   }
+
 
   @Override
   public void updateCell(int row, int col, LifeForm lifeform, Weapon weapon1, Weapon weapon2) {
+    if (row < 0 || row >= board.length || col < 0 || col >= board[0].length) {
+      System.out.println("Invalid cell coordinates: (" + row + ", " + col + ")");
+      return;
+    }
 
+    // Access the target cell
+    Cell cell = board[row][col];
 
-    /*
-    this.row = row;
-    this.col = col;
-    this.lifeform = lifeform;
-    this.weapon1 = weapon1;
-    this.weapon2 = weapon2;
+    // Update the LifeForm in the cell
+    cell.addLifeForm(lifeform);
 
-     */
+    // Update the weapons in the cell
+    cell.addWeapon(weapon1);
+    cell.addWeapon(weapon2);
+
+    // Optionally log or print the changes for debugging
+    System.out.println("Updated cell (" + row + ", " + col + ") with:");
+    if (lifeform != null) {
+      System.out.println("  LifeForm: " + lifeform.getName() + " (HP: " + lifeform.getCurrentLifePoints() + ")");
+    } else {
+      System.out.println("  LifeForm: None");
+    }
+
+    System.out.println("  Weapon 1: " + (weapon1 != null ? weapon1.toString() : "None"));
+    System.out.println("  Weapon 2: " + (weapon2 != null ? weapon2.toString() : "None"));
   }
 
 }

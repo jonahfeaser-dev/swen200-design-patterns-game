@@ -1,11 +1,13 @@
 package command;
 
+import gameboard.GameBoard;
 import lifeform.Human;
+import lifeform.LifeForm;
 
 public class TurnCommand implements Command {
 
-  Human bob = new Human("Bob", 10, 10);
-
+  //Human bob = new Human("Bob", 10, 10);
+  LifeForm lifeform = GameBoard.getInstance().getLifeform();
   boolean executed = false;
 
   int command;
@@ -21,7 +23,7 @@ public class TurnCommand implements Command {
   Command TurnWestCommand = new Command() {
 
     public void execute() {
-      bob.setDirection("West");
+      lifeform.setDirection("West");
       executed = true;
     }
 

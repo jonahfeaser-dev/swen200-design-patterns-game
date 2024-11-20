@@ -6,16 +6,22 @@ import gameboard.GameBoard;
 import lifeform.Human;
 import lifeform.LifeForm;
 
+import static gui.GUI.e;
+
 public class MoveCommand implements Command {
 
-  GameBoard gameBoard = new GameBoard();
-  LifeForm thingInCell = gameBoard.getLifeform();
-  private boolean executed = false;
-  Environment environment = Environment.getEnvironment(0,0);
 
+  private boolean executed = false;
   public void execute() {
-    environment.moveLifeForm(thingInCell);
-    executed = true;
+    Environment environment = Environment.getInstance();
+    GameBoard gameboard = GameBoard.getInstance();
+      if (environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
+        environment.moveLifeForm(environment.getLifeForm(environment.focusRow, environment.focusCol));
+        executed = true;
+        //System.out.println("Moved " + gameboard.getLifeform().getName());
+      } else {
+        System.out.println("No LifeForm to move.");
+      }
   }
 
   public boolean isExecuted() {
@@ -24,6 +30,6 @@ public class MoveCommand implements Command {
 
   @Override
   public void reset() {
-
+    executed = false;
   }
 }

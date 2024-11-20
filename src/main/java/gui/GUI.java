@@ -56,7 +56,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
   JLabel stats;
 
   // the game environment
-  private static Environment e;
+  public static Environment e;
+  private static GameBoard g;
 
   // current Cell of interest
   int mapFocusRow = 0;
@@ -103,6 +104,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       }
     }
     add("Center", map);
+    //g = GameBoard.getGameBoard(ROWS,COLS, mapArray, e);
 
     // initialize the board for user vs. user play
     // initializeEnvironment();
@@ -242,7 +244,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
      * icons.add(legendArray[11][0]); legendArray[11][1] = new
      * JLabel("<html>Human with 1 weapon (no attachments), removed, in cell with 2 weapons</html>"
      * ); descr.add(legendArray[11][1]);
-     * 
+     *
      * //a human (facing South) with one weapon w/o attachments, two weapons in the
      * cell tempHuman = new Human("Test Human", 10, 4);
      * tempHuman.setDirection("South"); tempHuman.takeHit(10); p = new Pistol();
@@ -318,8 +320,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     drawer.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
     drawer.setColor(black);
     drawer.drawRect(0, 0, GRID_SIZE, GRID_SIZE);
-    // drawer.setColor(new Color(0,255,0));
-    // drawer.fillOval(20, 20, 10, 10);
+    //drawer.setColor(new Color(0,255,0));
+    //drawer.fillOval(20, 20, 10, 10);
 
     return new ImageIcon(empty);
   }
@@ -776,6 +778,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       lifeform = e.getLifeForm(mapFocusRow, mapFocusCol);
       weapon1 = e.getWeapons(mapFocusRow, mapFocusCol)[0];
       weapon2 = e.getWeapons(mapFocusRow, mapFocusCol)[1];
+      System.out.println("focusRow: " + e.focusRow + ", focusCol: " + e.focusCol);
+      System.out.println("LifeForm at focus cell: " + e.getLifeForm(e.focusRow, e.focusCol));
 
       String update = "<html><p>Row: " + mapFocusRow + " Col: " + mapFocusCol + "</p>";
       if (lifeform != null) {
@@ -819,7 +823,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       stats.setText(update);
 
       mapArray[mapFocusRow][mapFocusCol].setIcon(temp);
-
+      g = GameBoard.getGameBoard(ROWS,COLS, mapArray, e);
+      //g = new GameBoard(ROWS,COLS, mapArray, e);
     }
 
   }
@@ -1419,19 +1424,19 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
   public static void main(String[] args) {
     try {
       GUI gui = new GUI();
-      GameBoard gb = new GameBoard(e.focusRow, e.focusCol, gui.mapArray, e);
-      e.addObserver(gb);
+      //g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
+      System.out.println("focusRow: " + e.focusRow + ", focusCol: " + e.focusCol);
+      System.out.println("LifeForm at focus cell: " + e.getLifeForm(e.focusRow, e.focusCol));
+      //e.addObserver(g);
       e.addObserver(gui);
       InvokerBuilder builder = new InvokerBuilder();
       builder.loadCommands();
       Invoker controller = builder.build();
       InvokerGUI invGUI = new InvokerGUI(controller);
-      //Pistol mw = new Pistol();
-      //e.addWeapon(mw,1,1);
 
       invGUI.startGUI();
       gui.initializeEnvironment();
-
+      g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
     } catch (RecoveryRateException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
