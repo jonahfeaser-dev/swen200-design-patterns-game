@@ -1419,8 +1419,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
   public static void main(String[] args) {
     try {
       GUI gui = new GUI();
-      //GameBoard gb = new GameBoard();
-      //e.addObserver(gb);
+      GameBoard gb = new GameBoard(e.focusRow, e.focusCol, gui.mapArray, e);
+      e.addObserver(gb.getGameBoard());
       e.addObserver(gui);
       InvokerBuilder builder = new InvokerBuilder();
       builder.loadCommands();
