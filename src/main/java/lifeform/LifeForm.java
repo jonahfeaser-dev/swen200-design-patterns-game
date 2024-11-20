@@ -11,6 +11,7 @@ public abstract class LifeForm {
   protected int maxLifePoints;
   int attackStrength;
   Weapon primaryWeapon;
+  Weapon secondaryWeapon;
   int maxSpeed;
   String currentDirection;
   protected int row = -1;
@@ -114,6 +115,11 @@ public abstract class LifeForm {
     if (!hasWeapon()) {
       primaryWeapon = w;
       return true;
+    } else if (secondaryWeapon == null) {
+      secondaryWeapon = w;
+      dropWeapon();
+      primaryWeapon = secondaryWeapon;
+      secondaryWeapon =  null;
     }
     return false;
   }
@@ -142,6 +148,7 @@ public abstract class LifeForm {
       return false;
     }
   }
+
 
   /**
    * If the lf is already zero health current life points is made zero.

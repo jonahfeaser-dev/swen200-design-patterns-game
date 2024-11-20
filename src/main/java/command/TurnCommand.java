@@ -1,10 +1,14 @@
 package command;
 
+import environment.Environment;
+import gameboard.GameBoard;
 import lifeform.Human;
+import lifeform.LifeForm;
 
 public class TurnCommand implements Command {
 
   Human bob = new Human("Bob", 10, 10);
+
 
   boolean executed = false;
 
@@ -21,8 +25,14 @@ public class TurnCommand implements Command {
   Command TurnWestCommand = new Command() {
 
     public void execute() {
-      bob.setDirection("West");
-      executed = true;
+      Environment environment = Environment.getInstance();
+      if(environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
+        LifeForm focuslifeform = environment.getLifeForm(environment.focusRow, environment.focusCol);
+        focuslifeform.setDirection("West");
+        executed = true;
+      } else {
+        System.out.println("No LifeForm to turn");
+      }
     }
 
     public boolean isExecuted() {
@@ -37,8 +47,14 @@ public class TurnCommand implements Command {
 
   Command TurnEastCommand = new Command() {
     public void execute() {
-      bob.setDirection("East");
-      executed = true;
+      Environment environment = Environment.getInstance();
+      if(environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
+        LifeForm focuslifeform = environment.getLifeForm(environment.focusRow, environment.focusCol);
+        focuslifeform.setDirection("East");
+        executed = true;
+      } else {
+        System.out.println("No LifeForm to turn");
+      }
     }
 
     public boolean isExecuted() {
@@ -53,8 +69,14 @@ public class TurnCommand implements Command {
 
   Command TurnNorthCommand = new Command() {
     public void execute() {
-      bob.setDirection("North");
-      executed = true;
+      Environment environment = Environment.getInstance();
+      if(environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
+        LifeForm focuslifeform = environment.getLifeForm(environment.focusRow, environment.focusCol);
+        focuslifeform.setDirection("North");
+        executed = true;
+      } else {
+        System.out.println("No LifeForm to turn");
+      }
     }
 
     public boolean isExecuted() {
@@ -68,9 +90,15 @@ public class TurnCommand implements Command {
   };
 
   Command TurnSouthCommand = new Command() {
-    public void execute() {
-      bob.setDirection("South");
-      executed = true;
+      public void execute() {
+        Environment environment = Environment.getInstance();
+        if(environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
+        LifeForm focuslifeform = environment.getLifeForm(environment.focusRow, environment.focusCol);
+        focuslifeform.setDirection("South");
+        executed = true;
+      } else {
+        System.out.println("No LifeForm to turn");
+      }
     }
 
     public boolean isExecuted() {
