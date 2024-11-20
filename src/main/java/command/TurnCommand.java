@@ -5,7 +5,7 @@ import lifeform.Human;
 
 public class TurnCommand implements Command {
 
-  Human bob = new Human("Bob", 10, 10);
+  //Human bob = new Human("Bob", 10, 10);
 
   boolean executed = false;
 

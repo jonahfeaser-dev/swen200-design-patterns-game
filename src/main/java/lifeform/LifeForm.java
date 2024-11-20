@@ -16,7 +16,6 @@ public abstract class LifeForm {
   String currentDirection;
   protected int row = -1;
   protected int col = -1;
-  Environment env = Environment.getInstance();
 
   /**
    * Madison
