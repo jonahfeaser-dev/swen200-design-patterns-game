@@ -21,7 +21,7 @@ public class AttackCommand implements Command {
       switch(direction) {
         case "North":
           boolean happened = false;
-          for(int i = e.focusRow; i < e.getNumRows(); i++) {
+          for(int i = e.focusRow; i > 0; i--) {
             if(e.getLifeForm(i, e.focusCol) != null && !happened) {
               distance = e.getDistance(e.getLifeForm(i, e.focusCol), l);
               target = e.getLifeForm(i, e.focusCol);

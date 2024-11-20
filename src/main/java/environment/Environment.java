@@ -277,6 +277,18 @@ public class Environment implements EnvironmentSubject {
         notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
       }
     }
+    if((targetRow >= 0 && targetCol >= 0) && (targetRow > lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
+      removeLifeForm(row, col);
+      notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
+      addLifeForm(lf, lastRow, targetCol);
+      notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
+    }
+    if((targetRow >= 0 && targetCol >= 0) && (targetRow < lastRow && targetCol > lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
+      removeLifeForm(row, col);
+      notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
+      addLifeForm(lf, targetRow, lastCol);
+      notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
+    }
     newRow = targetRow;
     newCol = targetCol;
   }
