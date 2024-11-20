@@ -1,19 +1,20 @@
 package command;
 
+import environment.Cell;
 import environment.Environment;
 import gameboard.GameBoard;
 import lifeform.Human;
+import lifeform.LifeForm;
 
 public class MoveCommand implements Command {
 
-  GameBoard gameBoard;
-  Environment game;
-  Human bob = new Human("bob", 2, 2);
+  GameBoard gameBoard = new GameBoard();
+  LifeForm thingInCell = gameBoard.getLifeform();
   private boolean executed = false;
+  Environment environment = Environment.getEnvironment(0,0);
 
   public void execute() {
-    game.addLifeForm(bob, 0,0);
-    game.moveLifeForm(bob);
+    environment.moveLifeForm(thingInCell);
     executed = true;
   }
 

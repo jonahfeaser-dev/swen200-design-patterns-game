@@ -59,6 +59,7 @@ public class Environment implements EnvironmentSubject {
     return false;
   }
 
+
   /**
    * Madison
    * @param row the row you want to remove lf from.

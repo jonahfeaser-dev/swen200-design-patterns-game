@@ -130,7 +130,7 @@ public class Cell {
   public Weapon[] getWeapons() {
     Weapon[] weaponArray = new Weapon[weapons.length];
 
-    for (int i = 0; i < weaponCount; i++) {
+    for (int i = 0; i < weapons.length; i++) {
       weaponArray[i] = weapons[i];
     }
     return weaponArray;
