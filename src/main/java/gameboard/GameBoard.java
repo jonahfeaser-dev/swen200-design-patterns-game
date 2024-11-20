@@ -24,7 +24,10 @@ public class GameBoard implements EnvironmentObserver {
   private Environment environment;
   private GameBoard gb;
 
-  private GameBoard(int rows, int cols, JButton[][] mapArray, Environment environment) {
+  public GameBoard() {
+
+  }
+  public GameBoard(int rows, int cols, JButton[][] mapArray, Environment environment) {
     this.row = rows;
     this.col = cols;
     this.mapArray = mapArray;
@@ -43,12 +46,15 @@ public class GameBoard implements EnvironmentObserver {
      */
   }
 
+  /*
   public GameBoard getGameBoard() {
     if (gb == null) {
       gb = new GameBoard(row, col, mapArray, environment);
     }
     return gb;
   }
+
+   */
 
   public void setCurrentCell(int rows, int cols) {
     if (isValidCell(rows, cols)) {
