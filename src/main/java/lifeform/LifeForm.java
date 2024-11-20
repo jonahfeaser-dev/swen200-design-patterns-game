@@ -1,6 +1,7 @@
 package lifeform;
 
 import environment.Environment;
+import exceptions.EnvironmentException;
 import weapon.Weapon;
 
 /**
@@ -113,7 +114,6 @@ public abstract class LifeForm {
    *
    */
   public boolean pickUpWeapon(Weapon w) {
-    Environment env = Environment.getInstance();
     if (!hasWeapon()) {
       primaryWeapon = w;
       return true;
@@ -217,9 +217,9 @@ public abstract class LifeForm {
   }
 
   public void setDirection(String direction) {
-    Environment env = Environment.getInstance();
+    //Environment env = Environment.getInstance();
     currentDirection = direction;
-    env.notifyObservers(getRow(),getCol(), env.getLifeForm(env.focusRow,env.focusCol),getWeapon(),getWeapon2() );
+    //env.notifyObservers(getRow(),getCol(), env.getLifeForm(env.focusRow,env.focusCol),getWeapon(),getWeapon2() );
   }
 
 }
