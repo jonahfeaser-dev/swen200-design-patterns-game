@@ -277,15 +277,15 @@ public class Environment implements EnvironmentSubject {
       targetCol = 0;
     }
 
-    if(targetRow > lastRow) {
-      targetRow = lastRow;
+    if(targetRow >= lastRow) {
+      targetRow = lastRow - 1;
     }
 
-    if(targetCol > lastCol) {
-      targetCol = lastCol;
+    if(targetCol >= lastCol) {
+      targetCol = lastCol - 1;
     }
 
-    if( (targetRow < lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
+    if((cells[targetRow][targetCol].getLifeForm() == null)) {
       if(cells[targetRow][targetCol].getLifeForm() == null) {
         removeLifeForm(row, col);
         notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());

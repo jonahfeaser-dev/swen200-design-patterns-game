@@ -45,8 +45,7 @@ public abstract class Attachment implements Weapon {
     return base.getShotsLeft();
   }
 
-  public void reload() {
-  }
+  public void reload() {base.reload();}
 
   public void updateTime(int time) {
     base.updateTime(time);

@@ -20,10 +20,11 @@ public class ReloadCommand implements Command {
     if(l != null && l.hasWeapon()) {
       Weapon weapon = l.getWeapon();
       weapon.reload();
+      System.out.println("Weapon Reloaded");
     } else {
       System.out.println("No weapon to reload");
     }
-    System.out.println("Weapon Reloaded");
+
   }
 
   @Override
