@@ -25,6 +25,7 @@ public class AcquireWeaponCommand implements Command {
       e.removeWeapon(weapons[0], e.focusRow, e.focusCol);
       System.out.println("picked up: " + weapons[0]);
     }
+    e.notifyObservers(e.focusRow,e.focusCol, e.getLifeForm(e.focusRow, e.focusCol), lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
   @Override

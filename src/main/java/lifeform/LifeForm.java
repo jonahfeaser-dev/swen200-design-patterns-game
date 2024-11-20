@@ -1,6 +1,7 @@
 package lifeform;
 
 import environment.Environment;
+import exceptions.EnvironmentException;
 import weapon.Weapon;
 
 /**
@@ -200,6 +201,12 @@ public abstract class LifeForm {
     }
     return null;
   }
+  public Weapon getWeapon2() {
+    if (hasWeapon()) {
+      return secondaryWeapon;
+    }
+    return null;
+  }
 
   public int getMaxSpeed(){
     return maxSpeed;
@@ -210,7 +217,9 @@ public abstract class LifeForm {
   }
 
   public void setDirection(String direction) {
+    //Environment env = Environment.getInstance();
     currentDirection = direction;
+    //env.notifyObservers(getRow(),getCol(), env.getLifeForm(env.focusRow,env.focusCol),getWeapon(),getWeapon2() );
   }
 
 }
