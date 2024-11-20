@@ -8,7 +8,7 @@ import java.util.Arrays;
 public class Cell {
   LifeForm entity;
   Weapon[] weapons;
-  private int weaponCount = 0;
+  private int weaponCount;
 
   public Cell() {
     this.weapons = new Weapon[2];
@@ -128,7 +128,7 @@ public class Cell {
    * @return an array with all the weapons in it.
    */
   public Weapon[] getWeapons() {
-    Weapon[] weaponArray = new Weapon[weaponCount];
+    Weapon[] weaponArray = new Weapon[weapons.length];
 
     for (int i = 0; i < weaponCount; i++) {
       weaponArray[i] = weapons[i];

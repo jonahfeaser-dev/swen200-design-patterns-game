@@ -25,6 +25,7 @@ import command.Invoker;
 import command.InvokerBuilder;
 import command.InvokerGUI;
 import command.ReloadCommand;
+import gameboard.GameBoard;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
 import weapon.Attachment;
@@ -1418,6 +1419,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
   public static void main(String[] args) {
     try {
       GUI gui = new GUI();
+      //GameBoard gb = new GameBoard();
+      //e.addObserver(gb);
       e.addObserver(gui);
       InvokerBuilder builder = new InvokerBuilder();
       builder.loadCommands();
