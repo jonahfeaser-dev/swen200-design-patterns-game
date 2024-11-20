@@ -1,5 +1,6 @@
 package command;
 
+import environment.Environment;
 import lifeform.Human;
 
 public class TurnCommand implements Command {
@@ -21,7 +22,9 @@ public class TurnCommand implements Command {
   Command TurnWestCommand = new Command() {
 
     public void execute() {
-      bob.setDirection("West");
+      Environment env = Environment.getInstance();
+      env.getLifeForm(env.focusRow, env.focusCol).setDirection("West");
+      env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), null, null);
       executed = true;
     }
 
@@ -37,7 +40,9 @@ public class TurnCommand implements Command {
 
   Command TurnEastCommand = new Command() {
     public void execute() {
-      bob.setDirection("East");
+      Environment env = Environment.getInstance();
+      env.getLifeForm(env.focusRow, env.focusCol).setDirection("East");
+      env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), null, null);
       executed = true;
     }
 
@@ -53,7 +58,9 @@ public class TurnCommand implements Command {
 
   Command TurnNorthCommand = new Command() {
     public void execute() {
-      bob.setDirection("North");
+      Environment env = Environment.getInstance();
+      env.getLifeForm(env.focusRow, env.focusCol).setDirection("North");
+      env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), null, null);
       executed = true;
     }
 
@@ -69,7 +76,9 @@ public class TurnCommand implements Command {
 
   Command TurnSouthCommand = new Command() {
     public void execute() {
-      bob.setDirection("South");
+      Environment env = Environment.getInstance();
+      env.getLifeForm(env.focusRow, env.focusCol).setDirection("South");
+      env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), null, null);
       executed = true;
     }
 
