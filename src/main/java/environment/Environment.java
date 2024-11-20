@@ -269,7 +269,23 @@ public class Environment implements EnvironmentSubject {
         break;
     }
 
-    if((targetRow >= 0 && targetCol >= 0) && (targetRow < lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
+    if(targetRow < 0) {
+      targetRow = 0;
+    }
+
+    if(targetCol < 0) {
+      targetCol = 0;
+    }
+
+    if(targetRow > lastRow) {
+      targetRow = lastRow;
+    }
+
+    if(targetCol > lastCol) {
+      targetCol = lastCol;
+    }
+
+    if( (targetRow < lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
       if(cells[targetRow][targetCol].getLifeForm() == null) {
         removeLifeForm(row, col);
         notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
@@ -277,18 +293,7 @@ public class Environment implements EnvironmentSubject {
         notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
       }
     }
-    if((targetRow >= 0 && targetCol >= 0) && (targetRow > lastRow && targetCol < lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
-      removeLifeForm(row, col);
-      notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
-      addLifeForm(lf, lastRow, targetCol);
-      notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
-    }
-    if((targetRow >= 0 && targetCol >= 0) && (targetRow < lastRow && targetCol > lastCol) && (cells[targetRow][targetCol].getLifeForm() == null)) {
-      removeLifeForm(row, col);
-      notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
-      addLifeForm(lf, targetRow, lastCol);
-      notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
-    }
+
     newRow = targetRow;
     newCol = targetCol;
   }
