@@ -23,7 +23,8 @@ public class Invoker {
 
 
 
-  public Invoker(){
+  public Invoker() {
+
     commands = new Command[9]; //8 buttons on the remote
   }
 

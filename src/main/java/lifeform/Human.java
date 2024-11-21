@@ -3,12 +3,22 @@ package lifeform;
 public class Human extends LifeForm {
   int armorPoints;
 
+  /**
+   * constructor
+   * @param name
+   * @param life
+   * @param armor
+   */
   public Human(String name, int life, int armor) {
     super(name, life, 5);
     this.armorPoints = armor;
     maxSpeed = 3;
   }
 
+  /**
+   *
+   * @return the armor points
+   */
   public int getArmorPoints() {
     if (armorPoints > 0) {
       return armorPoints;

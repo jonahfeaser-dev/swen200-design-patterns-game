@@ -22,14 +22,18 @@ public class TurnCommand implements Command {
     return executed;
   }
 
-  Command TurnWestCommand = new Command() {
+  Command turnWestCommand = new Command() {
 
     public void execute() {
       Environment env = Environment.getInstance();
-      if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+      GameBoard gameBoard = GameBoard.getInstance();
+      if (env.getLifeForm(env.focusRow, env.focusCol) != null) {
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("West");
-        env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
+        env.notifyObservers(env.focusRow,env.focusCol,
+                env.getLifeForm(env.focusRow, env.focusCol),
+                focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
       } else {
         System.out.println("No LifeForm to turn");
@@ -46,13 +50,17 @@ public class TurnCommand implements Command {
     }
   };
 
-  Command TurnEastCommand = new Command() {
+  Command turnEastCommand = new Command() {
     public void execute() {
       Environment env = Environment.getInstance();
-      if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+      GameBoard gameBoard = GameBoard.getInstance();
+      if (env.getLifeForm(env.focusRow, env.focusCol) != null) {
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("East");
-        env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
+        env.notifyObservers(env.focusRow,env.focusCol,
+                env.getLifeForm(env.focusRow, env.focusCol),
+                focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
       } else {
         System.out.println("No LifeForm to turn");
@@ -69,13 +77,17 @@ public class TurnCommand implements Command {
     }
   };
 
-  Command TurnNorthCommand = new Command() {
+  Command turnNorthCommand = new Command() {
     public void execute() {
       Environment env = Environment.getInstance();
-      if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+      GameBoard gameBoard = GameBoard.getInstance();
+      if (env.getLifeForm(env.focusRow, env.focusCol) != null) {
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("North");
-        env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
+        env.notifyObservers(env.focusRow,env.focusCol,
+                env.getLifeForm(env.focusRow, env.focusCol),
+                focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
       } else {
         System.out.println("No LifeForm to turn");
@@ -92,13 +104,17 @@ public class TurnCommand implements Command {
     }
   };
 
-  Command TurnSouthCommand = new Command() {
+  Command turnSouthCommand = new Command() {
       public void execute() {
         Environment env = Environment.getInstance();
-        if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        GameBoard gameBoard = GameBoard.getInstance();
+        if (env.getLifeForm(env.focusRow, env.focusCol) != null) {
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("South");
-        env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
+        env.notifyObservers(env.focusRow,env.focusCol,
+                env.getLifeForm(env.focusRow, env.focusCol),
+                focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
       } else {
         System.out.println("No LifeForm to turn");
@@ -115,27 +131,36 @@ public class TurnCommand implements Command {
     }
   };
 
+  /**
+   * executes which command is set.
+   */
   public void execute() {
     switch (command) {
       case 0:
-        TurnWestCommand.execute();
+        turnWestCommand.execute();
         System.out.println("Turn West");
         break;
       case 1:
-        TurnEastCommand.execute();
+        turnEastCommand.execute();
         System.out.println("Turn East");
         break;
       case 2:
-        TurnNorthCommand.execute();
+        turnNorthCommand.execute();
         System.out.println("Turn North");
         break;
       case 3:
-        TurnSouthCommand.execute();
+        turnSouthCommand.execute();
         System.out.println("Turn South");
+        break;
+      default:
+        command = 2;
         break;
     }
   }
 
+  /**
+   * resets the executed variable to false.
+   */
   @Override
   public void reset() {
     executed = false;

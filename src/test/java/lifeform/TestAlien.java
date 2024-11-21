@@ -12,6 +12,13 @@ import static org.junit.Assert.assertEquals;
 public class TestAlien {
 
   @Test
+  public void testDefaultGetMaxSpeed2() throws RecoveryRateException {
+    Alien al = new Alien("al",5);
+    int m = al.getMaxSpeed();
+    assertEquals(2, m);
+  }
+
+  @Test
   public void testInitialization() throws RecoveryRateException {
     Alien gary;
     gary = new Alien("Gary", 100);

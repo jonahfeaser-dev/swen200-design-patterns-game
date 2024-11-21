@@ -1,6 +1,7 @@
 /**
  * 
  */
+
 package gui;
 
 import java.awt.BorderLayout;
@@ -10,8 +11,6 @@ import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.util.Scanner;
 
@@ -23,12 +22,10 @@ import javax.swing.JPanel;
 
 import command.Invoker;
 import command.InvokerBuilder;
-import command.InvokerGUI;
-import command.ReloadCommand;
+import command.InvokerGui;
 import gameboard.GameBoard;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
-import weapon.Attachment;
 import weapon.ChainGun;
 import weapon.Pistol;
 import weapon.PlasmaCannon;
@@ -40,7 +37,6 @@ import environment.Environment;
 import exceptions.AttachmentException;
 import exceptions.RecoveryRateException;
 import gameplay.EnvironmentObserver;
-import gameplay.SimpleTimer;
 import lifeform.Alien;
 import lifeform.Human;
 import lifeform.LifeForm;
@@ -49,18 +45,22 @@ import lifeform.LifeForm;
  * GUI
  *
  */
-public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
+public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
-  JPanel map, legend, statsPanel;
+  JPanel map;
+  JPanel legend;
+  JPanel statsPanel;
   JButton[][] mapArray;
   JLabel stats;
 
   // the game environment
   public static Environment e;
+
   private static GameBoard g;
 
   // current Cell of interest
   int mapFocusRow = 0;
+
   int mapFocusCol = 0;
 
   // color palette
@@ -68,21 +68,25 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
   Color black = new Color(0, 0, 0);
   Color white = new Color(255, 255, 255);
   Color pink = new Color(200, 126, 135); // active cell color
-  Color weapon_0 = new Color(104, 208, 255); // teal, weapon with no attachments
-  Color weapon_1 = new Color(128, 0, 255); // purple, weapon with 1 attachment
-  Color weapon_2 = new Color(128, 0, 64); // magenta, weapon with 2 attachments
+  Color weaponZero = new Color(104, 208, 255); // teal, weapon with no attachments
+  Color weaponOne = new Color(128, 0, 255); // purple, weapon with 1 attachment
+  Color weaponTwo = new Color(128, 0, 64); // magenta, weapon with 2 attachments
   Color fullHealth = new Color(0, 128, 0); // green
   Color halfHealth = new Color(229, 110, 0); // orange
   Color lowHealth = new Color(236, 0, 0); // red
 
-  final int GRID_SIZE = 40; // size of a grid square
-  final int WEAPON_SIZE = 7; // size of a weapon icon (circle)
-  final int LIFEFORM_SIZE = 20; // size of an life form icon
+  final int gridSize = 40; // size of a grid square
+  final int weaponSize = 7; // size of a weapon icon (circle)
+  final int lifeFormSize = 20; // size of an life form icon
 
   static final int ROWS = 12;
   static final int COLS = 12;
 
-  public GUI() throws RecoveryRateException {
+  /**
+   * GUI
+   * @throws RecoveryRateException
+   */
+  public Gui() throws RecoveryRateException {
 
     // create the game environment
     e = Environment.getEnvironment(ROWS, COLS);
@@ -91,7 +95,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
 
     // the area for the map grid
     map = new JPanel(new GridLayout(ROWS, COLS));
-    map.setPreferredSize(new Dimension(GRID_SIZE * ROWS, GRID_SIZE * COLS));
+    map.setPreferredSize(new Dimension(gridSize * ROWS, gridSize * COLS));
     mapArray = new JButton[ROWS][COLS];
     for (int r = 0; r < ROWS; r++) {
       for (int c = 0; c < COLS; c++) {
@@ -111,23 +115,22 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
 
     // the area for the Legend
     legend = new JPanel();
-    // legend.setPreferredSize(new Dimension(300, 600));
-    JPanel icons = new JPanel(new GridLayout(0, 1));
-    JPanel descr = new JPanel(new GridLayout(0, 1));
-    JLabel[][] legendArray = new JLabel[20][2];
-    Dimension labelDim = new Dimension(GRID_SIZE * 10, GRID_SIZE);
     ImageIcon temp;
-
-    // fill the legend
-    // one weapon only - no attachments
     temp = createEmptyCell();
     temp = addFirstWeapon(temp, 0);
+    // legend.setPreferredSize(new Dimension(300, 600));
+    JPanel icons = new JPanel(new GridLayout(0, 1));
+    JLabel[][] legendArray = new JLabel[20][2];
     legendArray[1][0] = new JLabel(temp);
     icons.add(legendArray[1][0]);
+    JPanel descr = new JPanel(new GridLayout(0, 1));
+
+    Dimension labelDim = new Dimension(gridSize * 10, gridSize);
+
+    // one weapon only - no attachments
     legendArray[1][1] = new JLabel("<html>one weapon with no attachments</html>");
     legendArray[1][1].setPreferredSize(labelDim);
     descr.add(legendArray[1][1]);
-
     // one weapon only - one attachment
     // tested & work, removed for layout clarity
     /*
@@ -150,7 +153,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     temp = addSecondWeapon(temp, 2);
     legendArray[4][0] = new JLabel(temp);
     icons.add(legendArray[4][0]);
-    legendArray[4][1] = new JLabel("<html>two weapons. #1 with one attachment. #2 with two attachments</html>");
+    legendArray[4][1] = new JLabel("<html>two weapons. #1 with one attachment. "
+            + "#2 with two attachments</html>");
     legendArray[4][1].setPreferredSize(labelDim);
     descr.add(legendArray[4][1]);
 
@@ -177,14 +181,15 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
 
 
     // an alien with no weapons, two weapons in the cell
-    LifeForm tempAlien = new Alien("Test Alien", 10);
     temp = createEmptyCell();
+    LifeForm tempAlien = new Alien("Test Alien", 10);
     temp = addFirstWeapon(temp, 1);
     temp = addSecondWeapon(temp, 1);
     temp = addAlien(temp, tempAlien);
     legendArray[7][0] = new JLabel(temp);
     icons.add(legendArray[7][0]);
-    legendArray[7][1] = new JLabel("<html>Alien w/o weapon in cell with 2 weapons, facing north</html>");
+    legendArray[7][1] = new JLabel("<html>Alien w/o weapon in cell with 2 weapons, "
+            + "facing north</html>");
     legendArray[7][1].setPreferredSize(labelDim);
     descr.add(legendArray[7][1]);
 
@@ -229,7 +234,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     legendArray[10][0] = new JLabel(temp);
     icons.add(legendArray[10][0]);
     legendArray[10][1] = new JLabel(
-        "<html>Human with 1 weapon (no attachments) in cell with 2 weapons, facing south</html>");
+        "<html>Human with 1 weapon (no attachments) in cell with 2 weapons, "
+                + "facing south</html>");
     legendArray[10][1].setPreferredSize(labelDim);
     descr.add(legendArray[10][1]);
 
@@ -265,7 +271,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     temp = addHuman(temp, tempHuman);
     legendArray[13][0] = new JLabel(temp);
     icons.add(legendArray[13][0]);
-    legendArray[13][1] = new JLabel("<html>Human with 1 weapon (no attachments), facing east</html>");
+    legendArray[13][1] = new JLabel("<html>Human with 1 weapon "
+            + "(no attachments), facing east</html>");
     legendArray[13][1].setPreferredSize(labelDim);
     descr.add(legendArray[13][1]);
 
@@ -279,7 +286,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     temp = addHuman(temp, tempHuman);
     legendArray[14][0] = new JLabel(temp);
     icons.add(legendArray[14][0]);
-    legendArray[14][1] = new JLabel("<html>Human with 1 weapon (no attachments), facing west</html>");
+    legendArray[14][1] = new JLabel("<html>Human with 1 weapon "
+            + "(no attachments), facing west</html>");
     legendArray[14][1].setPreferredSize(labelDim);
     descr.add(legendArray[14][1]);
 
@@ -287,8 +295,10 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     legend.add(descr, BorderLayout.CENTER);
 
     stats = new JLabel("<html><center><p>Cell Stats Will Go Here...</p>"
-        + "LifeForm Type: name [if LifeForm in Cell]<br>" + "LifeForm LP: <br>" + "Weapon: weapon<br>"
-        + "Direction: direction<br>" + "-------------------------------------------<br>"
+        + "LifeForm Type: name [if LifeForm in Cell]<br>"
+            + "LifeForm LP: <br>" + "Weapon: weapon<br>"
+        + "Direction: direction<br>"
+            + "-------------------------------------------<br>"
         + "Weapon1 Info: [if present]<br>" + "Weapon2 Info: [if present]</center></html>");
     stats.setPreferredSize(new Dimension(600, 200));
     statsPanel = new JPanel();
@@ -313,13 +323,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
    * @return
    */
   public ImageIcon createEmptyCell() {
-    BufferedImage empty = new BufferedImage(GRID_SIZE, GRID_SIZE, BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage empty = new BufferedImage(gridSize, gridSize,
+            BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = empty.getGraphics();
 
     drawer.setColor(grey);
-    drawer.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
+    drawer.fillRect(0, 0, gridSize, gridSize);
     drawer.setColor(black);
-    drawer.drawRect(0, 0, GRID_SIZE, GRID_SIZE);
+    drawer.drawRect(0, 0, gridSize, gridSize);
     //drawer.setColor(new Color(0,255,0));
     //drawer.fillOval(20, 20, 10, 10);
 
@@ -333,13 +344,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
    * @return
    */
   public ImageIcon createActiveCell() {
-    BufferedImage empty = new BufferedImage(GRID_SIZE, GRID_SIZE, BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage empty = new BufferedImage(gridSize, gridSize,
+            BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = empty.getGraphics();
 
     drawer.setColor(pink);
-    drawer.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
+    drawer.fillRect(0, 0, gridSize, gridSize);
     drawer.setColor(black);
-    drawer.drawRect(0, 0, GRID_SIZE, GRID_SIZE);
+    drawer.drawRect(0, 0, gridSize, gridSize);
     // drawer.setColor(new Color(0,255,0));
     // drawer.fillOval(20, 20, 10, 10);
 
@@ -360,21 +372,22 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(),
+            BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
 
     // set the appropriate fill color for the weapon icon
     if (numAttachments == 0) {
-      drawer.setColor(weapon_0);
+      drawer.setColor(weaponZero);
     } else if (numAttachments == 1) {
-      drawer.setColor(weapon_1);
+      drawer.setColor(weaponOne);
     } else {
-      drawer.setColor(weapon_2);
+      drawer.setColor(weaponTwo);
     }
 
-    drawer.fillOval(GRID_SIZE - WEAPON_SIZE, 0, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize - weaponSize, 0, weaponSize, weaponSize);
 
     return new ImageIcon(bi);
   }
@@ -392,21 +405,23 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
 
     // set the appropriate fill color for the weapon icon
     if (numAttachments == 0) {
-      drawer.setColor(weapon_0);
+      drawer.setColor(weaponZero);
     } else if (numAttachments == 1) {
-      drawer.setColor(weapon_1);
+      drawer.setColor(weaponOne);
     } else {
-      drawer.setColor(weapon_2);
+      drawer.setColor(weaponTwo);
     }
 
-    drawer.fillOval(GRID_SIZE - WEAPON_SIZE, GRID_SIZE - WEAPON_SIZE, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize - weaponSize,
+            gridSize - weaponSize, weaponSize, weaponSize);
 
     return new ImageIcon(bi);
   }
@@ -426,7 +441,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -434,7 +450,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // set the fill color to white
     drawer.setColor(Color.green);
     // fill the Alien icon
-    drawer.fillOval(GRID_SIZE / 4, GRID_SIZE / 4, LIFEFORM_SIZE, LIFEFORM_SIZE);
+    drawer.fillOval(gridSize / 4, gridSize / 4, lifeFormSize, lifeFormSize);
 
     // draw the life bar
     icon = addLifeBar(new ImageIcon(bi), alien);
@@ -465,7 +481,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -473,7 +490,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // set the fill color to white
     drawer.setColor(white);
     // fill the Alien icon
-    drawer.fillRect(GRID_SIZE / 4, GRID_SIZE / 4, LIFEFORM_SIZE, LIFEFORM_SIZE);
+    drawer.fillRect(gridSize / 4, gridSize / 4, lifeFormSize, lifeFormSize);
 
     // draw the life bar
     icon = addLifeBar(new ImageIcon(bi), human);
@@ -501,21 +518,23 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
 
     // set the appropriate fill color for the weapon icon
     if (numAttachments == 0) {
-      drawer.setColor(weapon_0);
+      drawer.setColor(weaponZero);
     } else if (numAttachments == 1) {
-      drawer.setColor(weapon_1);
+      drawer.setColor(weaponOne);
     } else {
-      drawer.setColor(weapon_2);
+      drawer.setColor(weaponTwo);
     }
 
-    drawer.fillOval(GRID_SIZE / 2 - WEAPON_SIZE / 2, GRID_SIZE / 2 - WEAPON_SIZE / 2, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize / 2 - weaponSize / 2,
+            gridSize / 2 - weaponSize / 2, weaponSize, weaponSize);
     return new ImageIcon(bi);
   }
 
@@ -532,7 +551,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -541,7 +561,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     double life = (double) being.getCurrentLifePoints() / being.getMaxLifePoints();
 
     // set the length of the life bar
-    int barsize = (int) (life * GRID_SIZE - 2);
+    int barsize = (int) (life * gridSize - 2);
 
     // set the appropriate fill color for the life bar
     if (life > 0.8) {
@@ -555,16 +575,16 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // pick a location
     if (being.getDirection().equals("North")) {
       // place the bar on the south side of the icon
-      drawer.fillRect(2, GRID_SIZE - WEAPON_SIZE - 1, barsize, 2);
+      drawer.fillRect(2, gridSize - weaponSize - 1, barsize, 2);
     } else if (being.getDirection().equals("South")) {
       // place the bar on the north side of the icon
-      drawer.fillRect(2, WEAPON_SIZE + 1, barsize, 2);
+      drawer.fillRect(2, weaponSize + 1, barsize, 2);
     } else if (being.getDirection().equals("East")) {
       // place the bar on the west side of the icon
-      drawer.fillRect(WEAPON_SIZE + 1, 2, 2, barsize);
+      drawer.fillRect(weaponSize + 1, 2, 2, barsize);
     } else {
       // place the bar on the east side of the icon
-      drawer.fillRect(GRID_SIZE - WEAPON_SIZE - 1, 2, 2, barsize);
+      drawer.fillRect(gridSize - weaponSize - 1, 2, 2, barsize);
     }
 
     return new ImageIcon(bi);
@@ -582,14 +602,15 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
 
     // set the background color
     drawer.setColor(grey);
-    drawer.fillOval(GRID_SIZE - WEAPON_SIZE, 0, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize - weaponSize, 0, weaponSize, weaponSize);
 
     return new ImageIcon(bi);
   }
@@ -605,14 +626,16 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(),
+            BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
 
     // set to background color
     drawer.setColor(grey);
-    drawer.fillOval(GRID_SIZE - WEAPON_SIZE, GRID_SIZE - WEAPON_SIZE, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize - weaponSize,
+            gridSize - weaponSize, weaponSize, weaponSize);
 
     return new ImageIcon(bi);
   }
@@ -629,7 +652,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -637,7 +661,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // set to white (the life form color)
     drawer.setColor(white);
 
-    drawer.fillOval(GRID_SIZE / 2 - WEAPON_SIZE / 2, GRID_SIZE / 2 - WEAPON_SIZE / 2, WEAPON_SIZE, WEAPON_SIZE);
+    drawer.fillOval(gridSize / 2 - weaponSize / 2,
+            gridSize / 2 - weaponSize / 2, weaponSize, weaponSize);
     return new ImageIcon(bi);
   }
 
@@ -652,7 +677,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -664,7 +690,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // set the fill color to white
     drawer.setColor(grey);
     // fill the Alien icon
-    drawer.fillRect(GRID_SIZE / 4, GRID_SIZE / 4, LIFEFORM_SIZE, LIFEFORM_SIZE);
+    drawer.fillRect(gridSize / 4,
+            gridSize / 4, lifeFormSize, lifeFormSize);
 
     return new ImageIcon(bi);
   }
@@ -681,7 +708,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
-    BufferedImage bi = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage bi = new BufferedImage(icon.getIconWidth(),
+            icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
     // paint the Icon to the BufferedImage.
     icon.paintIcon(null, drawer, 0, 0);
@@ -692,16 +720,16 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // pick a location
     if (being.getDirection().equals("North")) {
       // place the bar on the south side of the icon
-      drawer.fillRect(2, GRID_SIZE - WEAPON_SIZE - 1, GRID_SIZE - 2, 2);
+      drawer.fillRect(2, gridSize - weaponSize - 1, gridSize - 2, 2);
     } else if (being.getDirection().equals("South")) {
       // place the bar on the north side of the icon
-      drawer.fillRect(2, WEAPON_SIZE + 1, GRID_SIZE - 2, 2);
+      drawer.fillRect(2, weaponSize + 1, gridSize - 2, 2);
     } else if (being.getDirection().equals("East")) {
       // place the bar on the west side of the icon
-      drawer.fillRect(WEAPON_SIZE + 1, 2, 2, GRID_SIZE - 2);
+      drawer.fillRect(weaponSize + 1, 2, 2, gridSize - 2);
     } else {
       // place the bar on the east side of the icon
-      drawer.fillRect(GRID_SIZE - WEAPON_SIZE - 1, 2, 2, GRID_SIZE - 2);
+      drawer.fillRect(gridSize - weaponSize - 1, 2, 2, gridSize - 2);
     }
 
     return new ImageIcon(bi);
@@ -713,12 +741,13 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
    * @return
    */
   public ImageIcon createEmptyPad() {
-    BufferedImage empty = new BufferedImage(240, GRID_SIZE, BufferedImage.TYPE_3BYTE_BGR);
+    BufferedImage empty = new BufferedImage(240,
+            gridSize, BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = empty.getGraphics();
     Color grey = new Color(240, 240, 240);
 
     drawer.setColor(grey);
-    drawer.fillRect(0, 0, 600, GRID_SIZE);
+    drawer.fillRect(0, 0, 600, gridSize);
 
     return new ImageIcon(empty);
   }
@@ -779,7 +808,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       weapon1 = e.getWeapons(mapFocusRow, mapFocusCol)[0];
       weapon2 = e.getWeapons(mapFocusRow, mapFocusCol)[1];
       System.out.println("focusRow: " + e.focusRow + ", focusCol: " + e.focusCol);
-      System.out.println("LifeForm at focus cell: " + e.getLifeForm(e.focusRow, e.focusCol));
+      System.out.println("LifeForm at focus cell: "
+              + e.getLifeForm(e.focusRow, e.focusCol));
 
       String update = "<html><p>Row: " + mapFocusRow + " Col: " + mapFocusCol + "</p>";
       if (lifeform != null) {
@@ -799,7 +829,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
           Alien tempA = (Alien) lifeform;
           update += tempA.getRecoveryRate() + " rounds</p>";
         }
-        update += "<p>life: " + (double) lifeform.getCurrentLifePoints() / lifeform.getMaxLifePoints() * 100 + "%</p>";
+        update += "<p>life: " + (double) lifeform.getCurrentLifePoints()
+                / lifeform.getMaxLifePoints() * 100 + "%</p>";
         update += "<p>unarmed attack: " + lifeform.getAttackStrength() + "</p>";
         update += "<p>weapon: ";
         if (lifeform.hasWeapon()) {
@@ -843,17 +874,17 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     Human h3 = new Human("Human3", 25, 2);
     Human h4 = new Human("Human4", 30, 8);
 
-    Human[] hArray = { h1, h2, h3, h4 };
+    Human[] h = { h1, h2, h3, h4 };
     boolean placed = false;
     // add humans to random locations
     int randRow = (int) (Math.random() * ROWS);
     int randCol = (int) (Math.random() * COLS);
     for (int i = 0; i < 4; i++) {
       do {
-        placed = e.addLifeForm(hArray[i], randRow, randCol);
+        placed = e.addLifeForm(h[i], randRow, randCol);
         if (placed) {
           tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
-          mapArray[randRow][randCol].setIcon(addHuman(tempIcon, hArray[i]));
+          mapArray[randRow][randCol].setIcon(addHuman(tempIcon, h[i]));
         }
         randRow = (int) (Math.random() * ROWS);
         randCol = (int) (Math.random() * COLS);
@@ -868,14 +899,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
       Alien a2 = new Alien("Alien2", 30, l, 2);
       Alien a3 = new Alien("Alien3", 10, f, 1);
       Alien a4 = new Alien("Alien4", 15, l, 4);
-      Alien[] aArray = { a1, a2, a3, a4 };
+      Alien[] a = { a1, a2, a3, a4 };
 
       for (int i = 0; i < 4; i++) {
         do {
-          placed = e.addLifeForm(aArray[i], randRow, randCol);
+          placed = e.addLifeForm(a[i], randRow, randCol);
           if (placed) {
             tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
-            mapArray[randRow][randCol].setIcon(addAlien(tempIcon, aArray[i]));
+            mapArray[randRow][randCol].setIcon(addAlien(tempIcon, a[i]));
           }
           randRow = (int) (Math.random() * ROWS);
           randCol = (int) (Math.random() * COLS);
@@ -889,11 +920,11 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
 
     // add Weapons to the Evironment
     Pistol p;
-    PlasmaCannon pC;
+    PlasmaCannon pc;
     ChainGun c;
     Scope s;
     Stabilizer st;
-    PowerBooster pB;
+    PowerBooster pb;
 
     int randW;
     int randA;
@@ -906,7 +937,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
         randCol = (int) (Math.random() * COLS);
 
         // check to make sure we could put another weapon there
-        while (e.getWeapons(randRow, randCol)[0] != null && e.getWeapons(randRow, randCol)[1] != null) {
+        while (e.getWeapons(randRow, randCol)[0] != null
+                && e.getWeapons(randRow, randCol)[1] != null) {
           randRow = (int) (Math.random() * ROWS);
           randCol = (int) (Math.random() * COLS);
         }
@@ -945,14 +977,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(s);
+              pb = new PowerBooster(s);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -990,14 +1022,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(st);
+              pb = new PowerBooster(st);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1011,12 +1043,12 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
           } else if (randA == 2) {
             // add a PowerBooster as the first attachment
             // add a scope as the first attachment
-            pB = new PowerBooster(p);
+            pb = new PowerBooster(p);
             randA = (int) (Math.random() * 4);
             // try to add a second attachment
             if (randA == 0) {
               // add a scope
-              s = new Scope(pB);
+              s = new Scope(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1026,7 +1058,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(s, randRow, randCol);
             } else if (randA == 1) {
               // add a Stabilizer
-              st = new Stabilizer(pB);
+              st = new Stabilizer(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1036,14 +1068,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(pB);
+              pb = new PowerBooster(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1052,7 +1084,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 1));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             }
           } else {
             // no attachments
@@ -1065,13 +1097,13 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
             e.addWeapon(p, randRow, randCol);
           }
         } else if (randW == 1) {
-          pC = new PlasmaCannon();
+          pc = new PlasmaCannon();
 
           // try to add an attachment
           randA = (int) (Math.random() * 4);
           if (randA == 0) {
             // add a scope as the first attachment
-            s = new Scope(pC);
+            s = new Scope(pc);
             randA = (int) (Math.random() * 4);
             // try to add a second attachment
             if (randA == 0) {
@@ -1096,14 +1128,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(s);
+              pb = new PowerBooster(s);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1116,7 +1148,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
             }
           } else if (randA == 1) {
             // add a stabilizer as the first attachment
-            st = new Stabilizer(pC);
+            st = new Stabilizer(pc);
             randA = (int) (Math.random() * 4);
             // try to add a second attachment
             if (randA == 0) {
@@ -1141,14 +1173,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(st);
+              pb = new PowerBooster(st);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1162,12 +1194,12 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
           } else if (randA == 2) {
             // add a PowerBooster as the first attachment
             // add a scope as the first attachment
-            pB = new PowerBooster(pC);
+            pb = new PowerBooster(pc);
             randA = (int) (Math.random() * 4);
             // try to add a second attachment
             if (randA == 0) {
               // add a scope
-              s = new Scope(pB);
+              s = new Scope(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1177,7 +1209,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(s, randRow, randCol);
             } else if (randA == 1) {
               // add a Stabilizer
-              st = new Stabilizer(pB);
+              st = new Stabilizer(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1187,14 +1219,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(pB);
+              pb = new PowerBooster(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1203,7 +1235,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 1));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             }
           } else {
             // no attachments
@@ -1213,7 +1245,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
             } else {
               mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 0));
             }
-            e.addWeapon(pC, randRow, randCol);
+            e.addWeapon(pc, randRow, randCol);
           }
         } else if (randW == 2) {
           // add a Chain Gun
@@ -1248,14 +1280,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(s);
+              pb = new PowerBooster(s);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1293,14 +1325,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(st);
+              pb = new PowerBooster(st);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1314,12 +1346,12 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
           } else if (randA == 2) {
             // add a PowerBooster as the first attachment
             // add a scope as the first attachment
-            pB = new PowerBooster(c);
+            pb = new PowerBooster(c);
             randA = (int) (Math.random() * 4);
             // try to add a second attachment
             if (randA == 0) {
               // add a scope
-              s = new Scope(pB);
+              s = new Scope(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1329,7 +1361,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(s, randRow, randCol);
             } else if (randA == 1) {
               // add a Stabilizer
-              st = new Stabilizer(pB);
+              st = new Stabilizer(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
@@ -1339,14 +1371,14 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               e.addWeapon(st, randRow, randCol);
             } else if (randA == 2) {
               // add a PowerBooster
-              pB = new PowerBooster(pB);
+              pb = new PowerBooster(pb);
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
               if (e.getWeapons(randRow, randCol)[0] == null) {
                 mapArray[randRow][randCol].setIcon(addFirstWeapon(tempIcon, 2));
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 2));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             } else {
               // no second attachment
               tempIcon = (ImageIcon) mapArray[randRow][randCol].getIcon();
@@ -1355,7 +1387,7 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
               } else {
                 mapArray[randRow][randCol].setIcon(addSecondWeapon(tempIcon, 1));
               }
-              e.addWeapon(pB, randRow, randCol);
+              e.addWeapon(pb, randRow, randCol);
             }
           } else {
             // no attachments
@@ -1383,7 +1415,8 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
    *      weapon.Weapon, weapon.Weapon)
    */
   @Override
-  public void updateCell(int row, int col, LifeForm lifeform, Weapon weapon1, Weapon weapon2) {
+  public void updateCell(int row, int col, LifeForm lifeform,
+                         Weapon weapon1, Weapon weapon2) {
     // clear the cell
     ImageIcon tempIcon = createEmptyCell();
 
@@ -1416,25 +1449,32 @@ public class GUI extends JFrame implements ActionListener, EnvironmentObserver {
     // if the cell if focus has changed, update that into
     if (row == mapFocusRow && col == mapFocusCol) {
       Object temp = new Object(); // for Action event
-      ActionEvent refocus = new ActionEvent(temp, 0, "cell: " + row + " " + col);
+      ActionEvent refocus = new ActionEvent(temp, 0,
+              "cell: " + row + " " + col);
       actionPerformed(refocus);
     }
   }
 
+  /**
+   * Main method runs Gui and Invoker
+   * @param args
+   */
   public static void main(String[] args) {
     try {
-      GUI gui = new GUI();
+      Gui gui = new Gui();
       //g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
-      System.out.println("focusRow: " + e.focusRow + ", focusCol: " + e.focusCol);
-      System.out.println("LifeForm at focus cell: " + e.getLifeForm(e.focusRow, e.focusCol));
+      System.out.println("focusRow: " + e.focusRow
+              + ", focusCol: " + e.focusCol);
+      System.out.println("LifeForm at focus cell: "
+              + e.getLifeForm(e.focusRow, e.focusCol));
       //e.addObserver(g);
       e.addObserver(gui);
       InvokerBuilder builder = new InvokerBuilder();
       builder.loadCommands();
       Invoker controller = builder.build();
-      InvokerGUI invGUI = new InvokerGUI(controller);
+      InvokerGui invGui = new InvokerGui(controller);
 
-      invGUI.startGUI();
+      invGui.startGui();
       gui.initializeEnvironment();
       g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
     } catch (RecoveryRateException e) {

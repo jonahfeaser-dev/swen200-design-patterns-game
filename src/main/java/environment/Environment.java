@@ -1,7 +1,6 @@
 package environment;
 
 import exceptions.EnvironmentException;
-import gameboard.GameBoard;
 import gameplay.EnvironmentObserver;
 import gameplay.EnvironmentSubject;
 import lifeform.LifeForm;
@@ -49,6 +48,10 @@ public class Environment implements EnvironmentSubject {
     return singleton;
   }
 
+  /**
+   *
+   * @return one Environment instance
+   */
   public static Environment getInstance() {
     if (singleton == null) {
       throw new EnvironmentException("Environment has been initialized");
@@ -230,7 +233,7 @@ public class Environment implements EnvironmentSubject {
   @Override
   public void notifyObservers(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {
 
-    for(EnvironmentObserver observer : observers){
+    for (EnvironmentObserver observer : observers) {
       observer.updateCell(row, col, lf, weapon1, weapon2);
     }
   }
@@ -240,20 +243,25 @@ public class Environment implements EnvironmentSubject {
     notifyObservers(row, col, lf, weapon1, weapon2);
   }
 
-  public int getNewRow(){
+  public int getNewRow() {
     return newRow;
   }
 
-  public int getNewCol(){
+  public int getNewCol() {
     return newCol;
   }
+
+  /**
+   * moves the lf based on the direction.
+   * @param lf
+   */
   public void moveLifeForm(LifeForm lf) {
     int row = lf.getRow();
     int col = lf.getCol();
     int targetRow = row;
     int targetCol = col;
 
-    switch(lf.getDirection()) {
+    switch (lf.getDirection()) {
       case "North":
         targetRow -= lf.getMaxSpeed();
         break;
@@ -266,65 +274,35 @@ public class Environment implements EnvironmentSubject {
       case "West":
         targetCol -= lf.getMaxSpeed();
         break;
+      default:
+        targetCol += lf.getMaxSpeed();
+        break;
     }
 
-    if(targetRow < 0) {
+    if (targetRow < 0) {
       targetRow = 0;
     }
 
-    if(targetCol < 0) {
+    if (targetCol < 0) {
       targetCol = 0;
     }
 
-    if(targetRow >= lastRow) {
+    if (targetRow >= lastRow) {
       targetRow = lastRow - 1;
     }
 
-    if(targetCol >= lastCol) {
+    if (targetCol >= lastCol) {
       targetCol = lastCol - 1;
     }
 
-    if((cells[targetRow][targetCol].getLifeForm() == null)) {
+    if ((cells[targetRow][targetCol].getLifeForm() == null)) {
+      if (cells[targetRow][targetCol].getLifeForm() == null) {
         removeLifeForm(row, col);
         notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
         addLifeForm(lf, targetRow, targetCol);
         notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
-    } else if (cells[targetRow][targetCol].getLifeForm() != null) {
-
-      LifeForm occupying = cells[targetRow][targetCol].getLifeForm();
-
-      int[] rowAdjustment = {-1, 1, 0, 0}; //North, South, East, West
-      int[] colAdjustment = {0, 0, -1, 1}; //North, South, East West
-
-      for(int i = 0; i < 4; i++) {
-        int adjRow = targetRow + rowAdjustment[i];
-        int adjCol = targetCol + colAdjustment[i];
-
-        if (adjRow >= 0 && adjRow < lastRow && adjCol >= 0 && adjCol < lastCol) {
-          if (lf.getDirection().equals("North") || lf.getDirection().equals("South")) {
-            if (cells[adjRow][targetCol].getLifeForm() == null) {
-              // Move in the row direction only
-              removeLifeForm(row, col);
-              notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
-              addLifeForm(lf, adjRow, targetCol);
-              notifyObservers(adjRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
-              break;
-            }
-          } else if (lf.getDirection().equals("East") || lf.getDirection().equals("West")) {
-            if (cells[targetRow][adjCol].getLifeForm() == null) {
-              // Move in the column direction only
-              removeLifeForm(row, col);
-              notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
-              addLifeForm(lf, targetRow, adjCol);
-              notifyObservers(targetRow, adjCol, lf, lf.getWeapon(), lf.getWeapon());
-              break;
-            }
-          }
-        }
       }
-
     }
-
 
     newRow = targetRow;
     newCol = targetCol;

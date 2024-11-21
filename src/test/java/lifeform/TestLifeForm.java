@@ -22,6 +22,14 @@ import static junit.framework.TestCase.assertFalse;
 public class TestLifeForm {
 
   @Test
+  public void testDefaultCurrentDirection1() throws RecoveryRateException {
+    Alien alien = new Alien("Bobby",5);
+    assertEquals("North",alien.getDirection());
+    Human human = new Human("Bob", 5,10);
+    assertEquals("North",human.getDirection());
+  }
+
+  @Test
   public void testCurrentDirection2() throws RecoveryRateException {
     Alien alien = new Alien("Bobby", 5);
     alien.setDirection("West");
@@ -34,17 +42,14 @@ public class TestLifeForm {
     human.setDirection("North");
     assertEquals("North",human.getDirection());
   }
+
   @Test
-  public void testDefaultCurrentDirection1() throws RecoveryRateException {
+  public void testDefaultGetMaxSpeed2() throws RecoveryRateException {
     Alien alien = new Alien("Bobby",5);
-    assertEquals("North",alien.getDirection());
-    Human human = new Human("Bob", 5,10);
-    assertEquals("North",human.getDirection());
+    assertEquals(2,alien.getMaxSpeed());
   }
   @Test
   public void testDefaultGetMaxSpeed() throws RecoveryRateException {
-    Alien alien = new Alien("Bobby",5);
-    assertEquals(2,alien.getMaxSpeed());
     Human human = new Human("Bob", 5,10);
     assertEquals(3,human.getMaxSpeed());
   }
