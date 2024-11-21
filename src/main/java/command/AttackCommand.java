@@ -1,6 +1,7 @@
 package command;
 
 import environment.Environment;
+import gameboard.GameBoard;
 import lifeform.LifeForm;
 
 public class AttackCommand implements Command {
@@ -10,7 +11,9 @@ public class AttackCommand implements Command {
 
 
     Environment e = Environment.getInstance();
-    LifeForm attacker = e.getLifeForm(e.focusRow, e.focusCol);
+    GameBoard g = GameBoard.getInstance();
+    //LifeForm attacker = e.getLifeForm(e.focusRow, e.focusCol);
+    LifeForm attacker = g.getLifeform();
 
     if (attacker == null) {
       System.out.println("No life form found at focus.");
@@ -76,7 +79,8 @@ public class AttackCommand implements Command {
     attacker.attack(target, (int) distance);
 
     System.out.println("Attack executed: Target health now " + target.getCurrentLifePoints());
-
+    e.notifyObservers(attacker.getRow(), attacker.getCol(), attacker, attacker.getWeapon(), attacker.getWeapon2());
+    e.notifyObservers(target.getRow(), target.getCol(), target, target.getWeapon(), target.getWeapon2());
     }
 
   @Override

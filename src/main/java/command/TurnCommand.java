@@ -26,8 +26,10 @@ public class TurnCommand implements Command {
 
     public void execute() {
       Environment env = Environment.getInstance();
+      GameBoard gameBoard = GameBoard.getInstance();
       if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("West");
         env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
@@ -49,8 +51,10 @@ public class TurnCommand implements Command {
   Command TurnEastCommand = new Command() {
     public void execute() {
       Environment env = Environment.getInstance();
+      GameBoard gameBoard = GameBoard.getInstance();
       if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("East");
         env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
@@ -72,8 +76,10 @@ public class TurnCommand implements Command {
   Command TurnNorthCommand = new Command() {
     public void execute() {
       Environment env = Environment.getInstance();
+      GameBoard gameBoard = GameBoard.getInstance();
       if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("North");
         env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;
@@ -95,8 +101,10 @@ public class TurnCommand implements Command {
   Command TurnSouthCommand = new Command() {
       public void execute() {
         Environment env = Environment.getInstance();
+        GameBoard gameBoard = GameBoard.getInstance();
         if(env.getLifeForm(env.focusRow, env.focusCol) != null) {
-        LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        //LifeForm focuslifeform = env.getLifeForm(env.focusRow, env.focusCol);
+        LifeForm focuslifeform = gameBoard.getLifeform();
         focuslifeform.setDirection("South");
         env.notifyObservers(env.focusRow,env.focusCol, env.getLifeForm(env.focusRow, env.focusCol), focuslifeform.getWeapon(), focuslifeform.getWeapon2());
         executed = true;

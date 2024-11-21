@@ -16,7 +16,8 @@ public class MoveCommand implements Command {
     Environment environment = Environment.getInstance();
     GameBoard gameboard = GameBoard.getInstance();
       if (environment.getLifeForm(environment.focusRow, environment.focusCol) != null) {
-        environment.moveLifeForm(environment.getLifeForm(environment.focusRow, environment.focusCol));
+        //environment.moveLifeForm(environment.getLifeForm(environment.focusRow, environment.focusCol));
+        environment.moveLifeForm(gameboard.getLifeform());
         executed = true;
         //System.out.println("Moved " + gameboard.getLifeform().getName());
       } else {

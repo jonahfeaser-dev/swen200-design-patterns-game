@@ -79,7 +79,8 @@ public class GameBoard implements EnvironmentObserver {
 
     //if (isValidCell(focusRow, focusCol)) {
       //return environment.getLifeForm(focusRow, focusCol);
-    return board[focusRow][focusCol].getLifeForm();
+    //return board[focusRow][focusCol].getLifeForm();
+    return Environment.getInstance().getLifeForm(focusRow, focusCol);
   }
 
 
