@@ -23,7 +23,7 @@ public class TestCommand {
 
   @Test
   public void testMoveSelectedLF() {
-    Environment e = Environment.getEnvironment(10, 10);
+    Environment e = Environment.getEnvironment(20, 20);
     Human human = new Human("Bobby", 5,5);
     e.addLifeForm(human, 5,5);
     human.setDirection("West");
