@@ -286,13 +286,46 @@ public class Environment implements EnvironmentSubject {
     }
 
     if((cells[targetRow][targetCol].getLifeForm() == null)) {
-      if(cells[targetRow][targetCol].getLifeForm() == null) {
         removeLifeForm(row, col);
         notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
         addLifeForm(lf, targetRow, targetCol);
         notifyObservers(targetRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
+    } else if (cells[targetRow][targetCol].getLifeForm() != null) {
+
+      LifeForm occupying = cells[targetRow][targetCol].getLifeForm();
+
+      int[] rowAdjustment = {-1, 1, 0, 0}; //North, South, East, West
+      int[] colAdjustment = {0, 0, -1, 1}; //North, South, East West
+
+      for(int i = 0; i < 4; i++) {
+        int adjRow = targetRow + rowAdjustment[i];
+        int adjCol = targetCol + colAdjustment[i];
+
+        if (adjRow >= 0 && adjRow < lastRow && adjCol >= 0 && adjCol < lastCol) {
+          if (lf.getDirection().equals("North") || lf.getDirection().equals("South")) {
+            if (cells[adjRow][targetCol].getLifeForm() == null) {
+              // Move in the row direction only
+              removeLifeForm(row, col);
+              notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
+              addLifeForm(lf, adjRow, targetCol);
+              notifyObservers(adjRow, targetCol, lf, lf.getWeapon(), lf.getWeapon());
+              break;
+            }
+          } else if (lf.getDirection().equals("East") || lf.getDirection().equals("West")) {
+            if (cells[targetRow][adjCol].getLifeForm() == null) {
+              // Move in the column direction only
+              removeLifeForm(row, col);
+              notifyObservers(row, col, lf, lf.getWeapon(), lf.getWeapon());
+              addLifeForm(lf, targetRow, adjCol);
+              notifyObservers(targetRow, adjCol, lf, lf.getWeapon(), lf.getWeapon());
+              break;
+            }
+          }
+        }
       }
+
     }
+
 
     newRow = targetRow;
     newCol = targetCol;
