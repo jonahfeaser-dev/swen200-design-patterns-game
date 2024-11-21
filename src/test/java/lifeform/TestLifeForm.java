@@ -42,9 +42,12 @@ public class TestLifeForm {
     assertEquals("North",human.getDirection());
   }
   @Test
-  public void testDefaultGetMaxSpeed() throws RecoveryRateException {
+  public void testDefaultGetMaxSpeed2() throws RecoveryRateException {
     Alien alien = new Alien("Bobby",5);
     assertEquals(2,alien.getMaxSpeed());
+  }
+  @Test
+  public void testDefaultGetMaxSpeed() throws RecoveryRateException {
     Human human = new Human("Bob", 5,10);
     assertEquals(3,human.getMaxSpeed());
   }

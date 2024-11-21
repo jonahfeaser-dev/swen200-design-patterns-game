@@ -9,6 +9,7 @@ import gameplay.TimerObserver;
  */
 
 public abstract class Attachment implements Weapon {
+
   protected Weapon base;
 
   public Attachment() {
@@ -18,6 +19,7 @@ public abstract class Attachment implements Weapon {
   public abstract int fire(int distance);
 
   public int getBaseDamage() {
+
     return base.getBaseDamage();
   }
 
@@ -42,12 +44,16 @@ public abstract class Attachment implements Weapon {
   }
 
   public int getShotsLeft() {
+
     return base.getShotsLeft();
   }
 
-  public void reload() {base.reload();}
+  public void reload() {
+    base.reload();
+  }
 
   public void updateTime(int time) {
+
     base.updateTime(time);
   }
 }

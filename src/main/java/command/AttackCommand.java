@@ -7,6 +7,9 @@ import lifeform.LifeForm;
 public class AttackCommand implements Command {
 
 
+  /**
+   * executes command
+   */
   public void execute() {
 
 
@@ -79,9 +82,11 @@ public class AttackCommand implements Command {
     attacker.attack(target, (int) distance);
 
     System.out.println("Attack executed: Target health now " + target.getCurrentLifePoints());
-    e.notifyObservers(attacker.getRow(), attacker.getCol(), attacker, attacker.getWeapon(), attacker.getWeapon2());
-    e.notifyObservers(target.getRow(), target.getCol(), target, target.getWeapon(), target.getWeapon2());
-    }
+    e.notifyObservers(attacker.getRow(), attacker.getCol(),
+            attacker, attacker.getWeapon(), attacker.getWeapon2());
+    e.notifyObservers(target.getRow(), target.getCol(), target,
+            target.getWeapon(), target.getWeapon2());
+  }
 
   @Override
   public boolean isExecuted() {

@@ -1,21 +1,21 @@
 package command;
 
-import javax.swing.*;
+import javax.swing.JFrame;
 
-public class InvokerBuilder extends JFrame{
+public class InvokerBuilder extends JFrame {
 
   private Invoker controller;
 
-  public InvokerBuilder(){
+  public InvokerBuilder() {
     controller = new Invoker();
   }
 
-  public InvokerBuilder setButton(int button, Command cmd){
+  public InvokerBuilder setButton(int button, Command cmd) {
     controller.setCommand(button, cmd);
     return this;
   }
 
-  public Invoker build(){
+  public Invoker build() {
     return controller;
   }
 
@@ -30,6 +30,11 @@ public class InvokerBuilder extends JFrame{
       6 - Reload
       7 - Drop
       8 - Attack
+   */
+
+  /**
+   *
+   * @return the invoker with the commands loaded.
    */
   public Invoker loadCommands() {
     this.setButton(0, new TurnCommand(0));

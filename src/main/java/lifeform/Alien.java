@@ -24,6 +24,14 @@ public class Alien extends LifeForm implements TimerObserver {
     currentLifePoints = recoveryBehavior.calculateRecovery(getCurrentLifePoints(), maxLifePoints);
   }
 
+  /**
+   * constructor
+   * @param name
+   * @param life
+   * @param rb
+   * @param rate
+   * @throws RecoveryRateException
+   */
   public Alien(String name, int life, RecoveryBehavior rb, int rate) throws RecoveryRateException {
     super(name, life, 10);
     recoveryRate = rate;

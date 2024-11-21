@@ -54,8 +54,10 @@ public abstract class LifeForm {
    * @return max life pts.
    */
   public int getMaxLifePoints() {
+
     return maxLifePoints;
   }
+
   /**
    * @return amount of life points
    */
@@ -201,6 +203,11 @@ public abstract class LifeForm {
     }
     return null;
   }
+
+  /**
+   *
+   * @return the second weapon
+   */
   public Weapon getWeapon2() {
     if (hasWeapon()) {
       return secondaryWeapon;
@@ -208,10 +215,18 @@ public abstract class LifeForm {
     return null;
   }
 
-  public int getMaxSpeed(){
+  /**
+   *
+   * @return lf max speed.
+   */
+  public int getMaxSpeed() {
     return maxSpeed;
   }
 
+  /**
+   *
+   * @return the current direction as a string.
+   */
   public String getDirection() {
     return currentDirection;
   }
@@ -219,7 +234,6 @@ public abstract class LifeForm {
   public void setDirection(String direction) {
     //Environment env = Environment.getInstance();
     currentDirection = direction;
-    //env.notifyObservers(getRow(),getCol(), env.getLifeForm(env.focusRow,env.focusCol),getWeapon(),getWeapon2() );
   }
 
 }
