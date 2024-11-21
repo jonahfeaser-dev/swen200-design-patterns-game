@@ -20,8 +20,76 @@ import static org.junit.Assert.*;
  * Author Madison
  */
 public class TestEnvironment {
+
   @Test
-  public void testMoveHuman() {
+  public void testMoveLifeFormNorth() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    alien.setDirection("North");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(3,5));
+  }
+
+  @Test
+  public void testMoveLifeFormSouth() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    alien.setDirection("South");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(7,5));
+  }
+
+  @Test
+  public void testMoveLifeFormWest() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    alien.setDirection("West");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,3));
+
+    alien.setDirection("East");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,5));
+    e.moveLifeForm(alien);
+    e.moveLifeForm(alien);
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,9));
+  }
+
+  @Test
+  public void testMoveLifeFormEast() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    alien.setDirection("East");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(5,7));
+  }
+
+  @Test
+  public void testMoveLifeFormToEdge() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 9,9);
+    alien.setDirection("East");
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(9,9));
+  }
+
+  @Test
+  public void testMove1() throws RecoveryRateException {
+    Environment e = Environment.getEnvironment(10, 10);
+    Alien alien = new Alien("Bobby", 5);
+    e.addLifeForm(alien, 5,5);
+    e.moveLifeForm(alien);
+    assertEquals(alien, e.getLifeForm(3,5));
+  }
+
+  @Test
+  public void testMove() {
     Environment e = Environment.getEnvironment(10, 10);
     Human human = new Human("Bobby", 5,5);
     e.addLifeForm(human, 5,5);
@@ -45,72 +113,6 @@ public class TestEnvironment {
     //assertEquals(human, e.getLifeForm(2,8));
   }
 
-  @Test
-  public void testMoveLifeFormToEdge() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 9,9);
-    alien.setDirection("East");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(9,9));
-  }
-
-  @Test
-  public void testMoveLifeFormNorth() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 5,5);
-    alien.setDirection("North");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(3,5));
-  }
-
-  @Test
-  public void testMoveLifeFormSouth() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 5,5);
-    alien.setDirection("South");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(7,5));
-  }
-
-  @Test
-  public void testMoveLifeFormEast() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 5,5);
-    alien.setDirection("East");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(5,7));
-  }
-
-  @Test
-  public void testMoveLifeFormWest() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 5,5);
-    alien.setDirection("West");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(5,3));
-
-    alien.setDirection("East");
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(5,5));
-    e.moveLifeForm(alien);
-    e.moveLifeForm(alien);
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(5,9));
-  }
-
-  @Test
-  public void testMove1() throws RecoveryRateException {
-    Environment e = Environment.getEnvironment(10, 10);
-    Alien alien = new Alien("Bobby", 5);
-    e.addLifeForm(alien, 5,5);
-    e.moveLifeForm(alien);
-    assertEquals(alien, e.getLifeForm(3,5));
-  }
   //lab5
   @Before
   public void setUp() throws Exception {

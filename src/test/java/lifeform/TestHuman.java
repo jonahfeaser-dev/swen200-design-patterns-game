@@ -8,6 +8,15 @@ import recovery.RecoveryFractional;
 import static org.junit.Assert.assertEquals;
 
 public class TestHuman {
+
+  @Test
+  public void testDefaultGetMaxSpeed() {
+    Human bob = new Human("bob",30,5);
+    int m = bob.getMaxSpeed();
+    assertEquals(3, m);
+  }
+
+
   @Test
   public void testInitialization() {
     Human gary;
