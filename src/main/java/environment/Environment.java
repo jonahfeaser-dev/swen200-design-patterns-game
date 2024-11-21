@@ -4,7 +4,6 @@ import exceptions.EnvironmentException;
 import gameboard.GameBoard;
 import gameplay.EnvironmentObserver;
 import gameplay.EnvironmentSubject;
-import gui.GUI;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
