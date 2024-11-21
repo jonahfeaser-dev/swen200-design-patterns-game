@@ -115,17 +115,19 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
     // the area for the Legend
     legend = new JPanel();
-    // legend.setPreferredSize(new Dimension(300, 600));
-    JPanel icons = new JPanel(new GridLayout(0, 1));
-    JPanel descr = new JPanel(new GridLayout(0, 1));
-    JLabel[][] legendArray = new JLabel[20][2];
-    Dimension labelDim = new Dimension(gridSize * 10, gridSize);
     ImageIcon temp;
-    // one weapon only - no attachments
     temp = createEmptyCell();
     temp = addFirstWeapon(temp, 0);
+    // legend.setPreferredSize(new Dimension(300, 600));
+    JPanel icons = new JPanel(new GridLayout(0, 1));
+    JLabel[][] legendArray = new JLabel[20][2];
     legendArray[1][0] = new JLabel(temp);
     icons.add(legendArray[1][0]);
+    JPanel descr = new JPanel(new GridLayout(0, 1));
+
+    Dimension labelDim = new Dimension(gridSize * 10, gridSize);
+
+    // one weapon only - no attachments
     legendArray[1][1] = new JLabel("<html>one weapon with no attachments</html>");
     legendArray[1][1].setPreferredSize(labelDim);
     descr.add(legendArray[1][1]);
