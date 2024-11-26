@@ -1,0 +1,80 @@
+package state;
+
+import environment.Environment;
+import gameplay.TimerObserver;
+import lifeform.LifeForm;
+
+import javax.swing.plaf.nimbus.State;
+
+public class AIContext implements TimerObserver {
+
+  private LifeForm lifeform;
+  private Environment environment;
+  private ActionState currentState;
+  private OutOfAmmoState outOfAmmoState;
+  private HasWeaponState hasWeaponState;
+  private NoWeaponState noWeaponState;
+  private DeadState deadState;
+
+  public AIContext(LifeForm lf, Environment e) {
+    lifeform = lf;
+    environment = e;
+    this.outOfAmmoState = new OutOfAmmoState(this, lf);
+    this.hasWeaponState = new HasWeaponState(this, lf);
+    this.noWeaponState = new NoWeaponState(this, lf);
+    this.deadState = new DeadState(this, lf);
+  }
+
+  @Override
+  public void updateTime(int time) {
+    if (lifeform.getCurrentLifePoints() <= 0) {
+      setCurrentState(deadState);
+    } else {
+      currentState.executeAction();
+      if (currentState == noWeaponState) {
+        setCurrentState(noWeaponState);
+      }
+    }
+  }
+
+  public void execute() {
+    currentState.executeAction();
+  }
+
+  public OutOfAmmoState getOutOfAmmoState() {
+    return this.outOfAmmoState;
+  }
+
+  public HasWeaponState getHasWeaponState() {
+    return this.hasWeaponState;
+  }
+
+  public NoWeaponState getNoWeaponState() {
+    return this.noWeaponState;
+  }
+
+  public DeadState getDeadState() {
+    return this.deadState;
+  }
+
+  public void setCurrentState(ActionState newState) {
+    this.currentState = newState;
+  }
+
+  public ActionState getCurrentState() {
+    return currentState;
+  }
+
+  public LifeForm getLifeForm() {
+    return lifeform;
+  }
+
+  public Environment getEnvironment() {
+    return environment;
+  }
+
+
+
+
+
+}
