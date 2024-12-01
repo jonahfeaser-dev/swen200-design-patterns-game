@@ -35,7 +35,7 @@ public class Human extends LifeForm {
   }
 
   @Override
-  void takeHit(int damage) {
+  public void takeHit(int damage) {
     if (armorPoints < damage) {
       currentLifePoints = (currentLifePoints - damage) + armorPoints;
     }

@@ -751,13 +751,28 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
     return new ImageIcon(empty);
   }
+  int highlightedRow = -1;
+  int highlightedCol = -1;
+  public void updateHighlight(int newRow, int newCol) {
+    // Remove highlight from the current position
+    if (highlightedRow != -1 && highlightedCol != -1) {
+      mapArray[highlightedRow][highlightedCol].setIcon(createEmptyCell()); // Reset previous cell
+    }
 
-  /**
-   * handles button clicks on the map clicked Cell's info is diplayed below the
-   * Map LATER: cell action options will be displayed to the East of the Map
-   * 
-   * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-   */
+    // Update the highlighted position to the new location
+    highlightedRow = newRow;
+    highlightedCol = newCol;
+
+    // Set highlight on the new position
+
+    mapArray[highlightedRow][highlightedCol].setIcon(createActiveCell());
+  }
+    /**
+     * handles button clicks on the map clicked Cell's info is diplayed below the
+     * Map LATER: cell action options will be displayed to the East of the Map
+     *
+     * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
   @Override
   public void actionPerformed(ActionEvent arg0) {
 
@@ -800,10 +815,9 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
       e.focusCol = s.nextInt(); // get the col
       mapFocusRow = e.focusRow;
       mapFocusCol = e.focusCol;
-
       // update the focus cell's background color to pink
       temp = createActiveCell();
-
+;
       lifeform = e.getLifeForm(mapFocusRow, mapFocusCol);
       weapon1 = e.getWeapons(mapFocusRow, mapFocusCol)[0];
       weapon2 = e.getWeapons(mapFocusRow, mapFocusCol)[1];
@@ -852,7 +866,6 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
         update += weapon2 + "; ammo: " + weapon2.getCurrentAmmo() + "</p>";
       }
       stats.setText(update);
-
       mapArray[mapFocusRow][mapFocusCol].setIcon(temp);
       g = GameBoard.getGameBoard(ROWS,COLS, mapArray, e);
       //g = new GameBoard(ROWS,COLS, mapArray, e);
@@ -1418,7 +1431,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   public void updateCell(int row, int col, LifeForm lifeform,
                          Weapon weapon1, Weapon weapon2) {
     // clear the cell
-    ImageIcon tempIcon = createEmptyCell();
+    //ImageIcon tempIcon = createEmptyCell();
+    ImageIcon tempIcon = createActiveCell();
 
     // add a life form, if one exists
     // remove any dead lifeforms
@@ -1453,6 +1467,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
               "cell: " + row + " " + col);
       actionPerformed(refocus);
     }
+    //e.focusRow = row;
+    //e.focusCol = col;
   }
 
   /**

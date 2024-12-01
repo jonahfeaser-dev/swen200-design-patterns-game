@@ -14,7 +14,6 @@ public abstract class ActionState {
     this.lifeform = lifeform;
 
   }
-
   abstract void executeAction();
 
 }

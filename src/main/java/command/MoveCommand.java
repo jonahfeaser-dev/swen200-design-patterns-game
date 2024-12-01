@@ -23,6 +23,7 @@ public class MoveCommand implements Command {
     }
   }
 
+
   public boolean isExecuted() {
     return executed;
   }

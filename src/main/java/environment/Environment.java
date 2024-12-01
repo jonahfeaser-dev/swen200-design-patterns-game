@@ -37,8 +37,9 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param rows number of rows.
-   * @param col number of columns.
+   * @param col  number of columns.
    * @return a single instance of an Environment.
    */
   public static Environment getEnvironment(int rows, int col) {
@@ -49,19 +50,19 @@ public class Environment implements EnvironmentSubject {
   }
 
   /**
-   *
    * @return one Environment instance
    */
   public static Environment getInstance() {
     if (singleton == null) {
-      throw new EnvironmentException("Environment has been initialized");
+      throw new EnvironmentException("Environment has not been initialized");
     }
     return singleton;
   }
 
   /**
    * Madison
-   * @param lf the life form added.
+   *
+   * @param lf  the life form added.
    * @param row the row you want to add it to.
    * @param col the column you want to add it to.
    * @return true if the lf is added, false if not.
@@ -78,10 +79,11 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param row the row you want to remove lf from.
    * @param col the column you want to remove lf from.
    */
-  void removeLifeForm(int row, int col) {
+  public void removeLifeForm(int row, int col) {
     if (lastRow > row && lastCol > col) {
       cells[row][col].removeLifeForm();
     }
@@ -89,6 +91,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param row row number.
    * @param col column number.
    * @return the life form or null if there is no life form.
@@ -110,6 +113,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @return the number of rows in the Environment.
    */
   public int getNumRows() {
@@ -118,6 +122,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @return the number of columns in the Environment.
    */
   public int getNumCols() {
@@ -126,9 +131,10 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param weapon you want added.
-   * @param row you added to.
-   * @param col you added to.
+   * @param row    you added to.
+   * @param col    you added to.
    * @return true if the weapon is added, false if not.
    */
   public boolean addWeapon(Weapon weapon, int row, int col) {
@@ -140,9 +146,10 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param weapon you want removed.
-   * @param row it's in.
-   * @param col it's in.
+   * @param row    it's in.
+   * @param col    it's in.
    * @return the weapon that was removed, null if there is no weapon.
    */
   public Weapon removeWeapon(Weapon weapon, int row, int col) {
@@ -167,6 +174,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Madison
+   *
    * @param row the weapon is in.
    * @param col the weapon is in.
    * @return the weapons in an array, null if there are no weapons.
@@ -180,6 +188,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Jonah
+   *
    * @param row1 row one
    * @param col1 col one
    * @param row2 row two
@@ -208,6 +217,7 @@ public class Environment implements EnvironmentSubject {
 
   /**
    * Jonah
+   *
    * @param lf1 life form
    * @param lf2 other life form
    * @return the distance between life forms.
@@ -243,16 +253,9 @@ public class Environment implements EnvironmentSubject {
     notifyObservers(row, col, lf, weapon1, weapon2);
   }
 
-  public int getNewRow() {
-    return newRow;
-  }
-
-  public int getNewCol() {
-    return newCol;
-  }
-
   /**
    * moves the lf based on the direction.
+   *
    * @param lf
    */
   public void moveLifeForm(LifeForm lf) {
@@ -304,7 +307,5 @@ public class Environment implements EnvironmentSubject {
       }
     }
 
-    newRow = targetRow;
-    newCol = targetCol;
   }
 }

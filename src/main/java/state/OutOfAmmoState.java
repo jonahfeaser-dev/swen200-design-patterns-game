@@ -10,6 +10,11 @@ public class OutOfAmmoState extends ActionState {
 
   @Override
   void executeAction() {
-
+    if(lifeform.getCurrentLifePoints() <= 0) {
+      context.setCurrentState(context.getDeadState());
+    } else if (lifeform.hasWeapon()) {
+      lifeform.getWeapon().reload();
+      context.setCurrentState(context.getHasWeaponState());
+    }
   }
 }

@@ -1,15 +1,31 @@
 package state;
 
+import environment.Environment;
 import lifeform.LifeForm;
+import weapon.Weapon;
+
+import java.util.Random;
 
 public class DeadState extends ActionState {
-
+  Environment e = Environment.getInstance();
   public DeadState(AIContext context, LifeForm lifeform) {
     super(context, lifeform);
   }
-
+  void respawn() {
+    if(lifeform.hasWeapon()) {
+      Weapon wep = lifeform.getWeapon();
+      Random randomI = new Random();
+      int randomRow = randomI.nextInt(1, 13);
+      int randomCol = randomI.nextInt(1, 13);
+      lifeform.dropWeapon();
+      e.removeWeapon(wep, lifeform.getRow(), lifeform.getCol());
+      e.addWeapon(wep, randomRow, randomCol);
+    }
+    lifeform.respawnHealth();
+    context.setCurrentState(context.getNoWeaponState());
+  }
   @Override
   void executeAction() {
-
+    respawn();
   }
 }
