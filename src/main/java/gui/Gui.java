@@ -1501,27 +1501,4 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     }
   }
 
-  /**
-   * code to run the simulation once its done
-  public static void main(String[] args) {
-    try {
-      Gui gui = new Gui();
-      e.addObserver(gui);
-
-      //simulator starts here for AI vs AI play
-      SimpleTimer timer = new SimpleTimer(1000);
-
-      //15 humans
-      //10 Aliens
-      Simulator sim = new Simulator(e, timer,15, 10);
-
-      //start the timer
-      timer.start();
-    } catch (RecoveryRateException e) {
-      e.printStackTrace();
-    }
-  }
-
-   */
-
 }
