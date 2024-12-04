@@ -240,27 +240,6 @@ public abstract class LifeForm {
     //Environment env = Environment.getInstance();
     currentDirection = direction;
   }
-  /*
-  public LifeForm searchForTarget(int range) {
-    // Assume Environment is a singleton
-
-    // Loop over cells within the range
-    for (int r = Math.max(0, row - range); r <= Math.min(e.getNumRows() - 1, row + range); r++) {
-      for (int c = Math.max(0, col - range); c <= Math.min(e.getNumCols() - 1, col + range); c++) {
-        // Skip self-cell
-        if (r == row && c == col) continue;
-
-        // Check for a life form in the cell
-        LifeForm target = e.getLifeForm(r, c); // Assumes getLifeForm returns a LifeForm or null
-        if (target != null && target.getCurrentLifePoints() > 0) {
-          return target; // Target found
-        }
-      }
-    }
-    return null; // No target found
-  }
-
-   */
 
 }
 

@@ -68,9 +68,10 @@ public class Environment implements EnvironmentSubject {
    * @return true if the lf is added, false if not.
    */
   public boolean addLifeForm(LifeForm lf, int row, int col) {
-    if (lastRow > row && lastCol > col) {
+    if (lastRow > row && lastCol > col && cells[row][col].getLifeForm() == null) {
       cells[row][col].addLifeForm(lf);
       lf.setLocation(row, col);
+      notifyObservers(row,col, lf, lf.getWeapon(), lf.getWeapon2());
       return true;
     }
     return false;
@@ -242,10 +243,24 @@ public class Environment implements EnvironmentSubject {
 
   @Override
   public void notifyObservers(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {
-
+    /*
     for (EnvironmentObserver observer : observers) {
       observer.updateCell(row, col, lf, weapon1, weapon2);
     }
+    */
+
+
+    for (EnvironmentObserver observer : observers) {
+      for (int i = 0; i <= row; i++) {
+        for (int j = 0; j <= col; j++) {
+          LifeForm lifeform = getLifeForm(row, col);
+          Weapon[] weapons = getWeapons(row, col);
+          observer.updateCell(row, col, lifeform, weapons[0], weapons[1]);
+        }
+      }
+    }
+
+
   }
 
   public void setGameBoardState(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {

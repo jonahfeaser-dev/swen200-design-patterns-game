@@ -19,6 +19,7 @@ public class TestCommand {
   public void setup() {
     life = new Human("Bob",30,5);
     wp = new Pistol();
+    Environment.resetSingleton();
   }
 
   @Test

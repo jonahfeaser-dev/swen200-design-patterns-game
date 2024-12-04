@@ -4,6 +4,7 @@ import environment.Environment;
 import exceptions.RecoveryRateException;
 import lifeform.Alien;
 import lifeform.Human;
+import org.junit.Before;
 import org.junit.Test;
 import weapon.MockWeapon;
 import weapon.Weapon;
@@ -12,11 +13,15 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
 public class TestHasWeaponState {
+  @Before
+  public void resetEnvironment() {
+    Environment.resetSingleton();
+  }
   @Test
   public void testNoTarget() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     Weapon a = new MockWeapon();
     e.addLifeForm(human, 5, 5);
     e.addWeapon(a, 5,5);
@@ -31,11 +36,11 @@ public class TestHasWeaponState {
   }
 
   @Test
-  public void testSameType() throws RecoveryRateException {
+  public void testSameAndDiffType() throws RecoveryRateException {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
     Alien alien = new Alien("Billy", 20);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     Weapon a = new MockWeapon();
     e.addLifeForm(human, 5, 5);
     e.addLifeForm(alien, 4, 5);
@@ -55,7 +60,7 @@ public class TestHasWeaponState {
   public void testValidOneShot() throws RecoveryRateException {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     Weapon w = new MockWeapon();
     ai.setCurrentState(ai.getHasWeaponState());
     e.addLifeForm(human, 5, 5);
@@ -73,7 +78,7 @@ public class TestHasWeaponState {
   public void testOutOfRange() throws RecoveryRateException {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     Weapon w = new MockWeapon();
     ai.setCurrentState(ai.getHasWeaponState());
     e.addLifeForm(human, 5, 5);
@@ -89,7 +94,7 @@ public class TestHasWeaponState {
   public void testIfDead() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5, 5);
     ai.setCurrentState(ai.getNoWeaponState());
     human.takeHit(100);

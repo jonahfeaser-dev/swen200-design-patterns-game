@@ -11,7 +11,7 @@ public class TestAIContext {
   public void testActiveState() {
     Environment e = Environment.getEnvironment(12,12);
     Human human = new Human("Bob", 5,5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     ai.setCurrentState(ai.getHasWeaponState());
     assertEquals(ai.getHasWeaponState(), ai.getCurrentState());
     ai.setCurrentState(ai.getDeadState());
@@ -22,7 +22,7 @@ public class TestAIContext {
   public void testGetState() {
     Environment e = Environment.getEnvironment(12,12);
     Human human = new Human("Bob", 5,5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     ai.setCurrentState(ai.getHasWeaponState());
     assertEquals(ai.getHasWeaponState(), ai.getCurrentState());
     ai.setCurrentState(ai.getDeadState());

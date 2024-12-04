@@ -19,7 +19,7 @@ public class SimpleTimer extends Thread implements Timer {
   @Override
   public void run() {
     boolean running = true;
-    while (round <= 50 && running) {
+    while (round <= 100000000 && running) {
       try {
         Thread.sleep(sleep);
         timeChanged();

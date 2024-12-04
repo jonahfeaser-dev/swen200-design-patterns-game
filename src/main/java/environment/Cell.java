@@ -31,7 +31,6 @@ public class Cell {
   void removeLifeForm() {
     if (entity != null) {
       entity = null;
-      System.out.println("Life Form was removed");
     }
   }
 
@@ -88,7 +87,7 @@ public class Cell {
       if (weapons[i] == null) {
         weapons[i] = addWeapon;
         weaponCount++;
-        System.out.println("Weapon added at slot " + i);
+        //System.out.println("Weapon added at slot " + i);
         return true;
       }
     }
