@@ -5,14 +5,15 @@ import lifeform.LifeForm;
 
 public abstract class ActionState {
 
-  protected AIContext context;
-  protected Environment e;
+  protected AiContext context;
+  protected Environment environment;
   protected LifeForm lifeform;
 
-  public ActionState(AIContext context, LifeForm lifeform) {
+  public ActionState(AiContext context, LifeForm lifeform) {
     this.context = context;
     this.lifeform = lifeform;
   }
+
   abstract void executeAction();
 
 }

@@ -16,7 +16,7 @@ public class TestOutOfAmmoState {
   public void testInitialize() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     ai.setCurrentState(ai.getOutOfAmmoState());
     assertEquals(ai.getOutOfAmmoState(), ai.getCurrentState());
@@ -27,7 +27,7 @@ public class TestOutOfAmmoState {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
     Weapon w = new MockWeapon();
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     e.addWeapon(w, 5,5);
     human.pickUpWeapon(w);
@@ -41,7 +41,7 @@ public class TestOutOfAmmoState {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
     Weapon w = new MockWeapon();
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     e.addWeapon(w, 5,5);
     human.pickUpWeapon(w);
@@ -55,7 +55,7 @@ public class TestOutOfAmmoState {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
     Weapon w = new MockWeapon();
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     e.addWeapon(w, 5,5);
     human.pickUpWeapon(w);

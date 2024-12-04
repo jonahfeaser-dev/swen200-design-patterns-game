@@ -1,27 +1,42 @@
 package gameplay;
+
 import environment.Environment;
 import exceptions.RecoveryRateException;
-import gameboard.GameBoard;
-import gui.Gui;
+
 import lifeform.Alien;
 import lifeform.Human;
 import lifeform.LifeForm;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
-import state.AIContext;
-import weapon.*;
-
+import state.AiContext;
+import weapon.Pistol;
+import weapon.PlasmaCannon;
+import weapon.ChainGun;
+import weapon.Scope;
+import weapon.Stabilizer;
+import weapon.PowerBooster;
+import weapon.Weapon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class Simulator implements TimerObserver {
   private Environment environment = Environment.getInstance();
-  private List<AIContext> aiContexts;
+  private List<AiContext> aiContexts;
   private Random random;
   private SimpleTimer timer;
+  private int timeUpdates = 0;
 
-  public Simulator(Environment environment, SimpleTimer timer, int numHumans, int numAliens) throws RecoveryRateException {
+  /**
+   *
+   * @param environment
+   * @param timer
+   * @param numHumans
+   * @param numAliens
+   * @throws RecoveryRateException
+   */
+  public Simulator(Environment environment, SimpleTimer timer,
+                   int numHumans, int numAliens) throws RecoveryRateException {
     this.environment = environment;
     this.aiContexts = new ArrayList<>();
     this.random = new Random();
@@ -29,7 +44,7 @@ public class Simulator implements TimerObserver {
     // Populate Environment with Humans
     for (int i = 0; i < 15; i++) {
       Human human = createRandomHuman();
-      AIContext aiContext = new AIContext(human, environment);
+      AiContext aiContext = new AiContext(human, environment);
       placeLifeFormRandomly(human);
       aiContexts.add(aiContext);
     }
@@ -37,7 +52,7 @@ public class Simulator implements TimerObserver {
     // Populate Environment with Aliens
     for (int i = 0; i < 10; i++) {
       Alien alien = createRandomAlien();
-      AIContext aiContext = new AIContext(alien, environment);
+      AiContext aiContext = new AiContext(alien, environment);
       placeLifeFormRandomly(alien);
       aiContexts.add(aiContext);
     }
@@ -61,9 +76,11 @@ public class Simulator implements TimerObserver {
   private Alien createRandomAlien() throws RecoveryRateException {
     double recoveryRate = random.nextDouble(); // Random recovery rate between 0.0 and 1.0
     if (random.nextBoolean()) {
-      return new Alien("Alien", 30, new RecoveryFractional(recoveryRate), random.nextInt(5) + 1);
+      return new Alien("Alien", 30, new RecoveryFractional(recoveryRate),
+              random.nextInt(5) + 1);
     } else {
-      return new Alien("Alien", 30, new RecoveryLinear((int) (recoveryRate * 10)), random.nextInt(5) + 1);
+      return new Alien("Alien", 30, new RecoveryLinear((int) (recoveryRate * 10)),
+              random.nextInt(5) + 1);
     }
   }
 
@@ -133,108 +150,16 @@ public class Simulator implements TimerObserver {
     timer.start();
   }
 
+  public int getTimeUpdates() {
+    return timeUpdates;
+  }
+
   @Override
   public void updateTime(int time) {
     // Update all AIContexts for each time step
-    for (AIContext aiContext : aiContexts) {
+    for (AiContext aiContext : aiContexts) {
       aiContext.updateTime(time);
+      timeUpdates++;
     }
   }
 }
-/*
-import environment.Environment;
-import exceptions.RecoveryRateException;
-import gameboard.GameBoard;
-import gui.Gui;
-import lifeform.Alien;
-import lifeform.Human;
-import lifeform.LifeForm;
-import state.AIContext;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
-import static gui.Gui.e;
-
-public class Simulator implements TimerObserver {
-
-  private SimpleTimer timer;
-  private Environment environment;
-  private List<AIContext> aiContexts;
-  private Random rand = new Random();
-  private int randomInt = rand.nextInt(10);
-
-  public Simulator(Environment e, SimpleTimer timer, int numHumans, int numAliens) throws RecoveryRateException {
-    environment = e;
-    this.timer = timer;
-    aiContexts = new ArrayList<AIContext>();
-    for (int i = 0; i < numHumans; i++) {
-      Human h = new Human("human", 30, randomInt);
-      AIContext aiContext = new AIContext(h, environment);
-      System.out.println("Human made");
-      aiContexts.add(aiContext);
-    }
-    for (int i = 0; i < numAliens; i++) {
-      Alien a = new Alien("alien", 30);
-      AIContext aiContext = new AIContext(a, environment);
-      aiContexts.add(aiContext);
-    }
-  }
-
-  public void startSimulation() {
-    timer.start();
-  }
-
-  @Override
-  public void updateTime(int time) {
-    for (AIContext aiContext : aiContexts) {
-      aiContext.updateTime(time);
-      environment.notifyObservers(aiContext.getLifeForm().getRow(), aiContext.getLifeForm().getCol(), aiContext.getLifeForm(),
-              aiContext.getLifeForm().getWeapon(), aiContext.getLifeForm().getWeapon2());
-    }
-  }
-*/
-/*
-  public static void main(String[] args) {
-
-    try {
-      Gui gui = new Gui();
-      gui.initializeEnvironment();
-      Environment e = Environment.getEnvironment(12,12);
-      SimpleTimer timer = new SimpleTimer(1000);
-      Simulator simulator = new Simulator(e, timer, 15, 10);
-      timer.addTimeObserver(simulator);
-      e.addObserver(gui);
-      simulator.startSimulation();
-
-    } catch (RecoveryRateException e) {
-      throw new RuntimeException(e);
-    }
-
-
-  }
-
- */
-
-
-
-
-/*
-    try {
-      Gui gui = new Gui();
-      e.addObserver(gui);
-//simulator starts here for AI vs AI play
-      SimpleTimer timer = new SimpleTimer(1000);
-//15 humans
-//10 Aliens
-      Simulator sim = new Simulator(e, timer, 15, 10);
-//start the timer
-      timer.start();
-    } catch (RecoveryRateException e) {
-      e.printStackTrace();
-    }
-  }
-}
-
- */

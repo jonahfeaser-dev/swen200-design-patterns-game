@@ -7,7 +7,6 @@ import org.junit.Test;
 import weapon.MockWeapon;
 import weapon.Weapon;
 
-import static gui.Gui.e;
 import static org.junit.Assert.*;
 
 /**
@@ -22,7 +21,7 @@ public class TestNoWeaponState {
   public void testForWeapon() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     Weapon a = new MockWeapon();
     e.addWeapon(a, 5,5);
     e.addLifeForm(human, 5,5);
@@ -36,7 +35,7 @@ public class TestNoWeaponState {
   public void testNoWeapon() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     String direction = human.getDirection();
     ai.setCurrentState(ai.getNoWeaponState());
@@ -54,7 +53,7 @@ public class TestNoWeaponState {
   public void testIsDead() {
     Environment e = Environment.getEnvironment(12, 12);
     Human human = new Human("Bob", 5, 5);
-    AIContext ai = new AIContext(human,e);
+    AiContext ai = new AiContext(human,e);
     e.addLifeForm(human, 5,5);
     ai.setCurrentState(ai.getNoWeaponState());
     human.takeHit(10);

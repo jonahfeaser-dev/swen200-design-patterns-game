@@ -207,7 +207,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     legendArray[8][0] = new JLabel(temp);
     icons.add(legendArray[8][0]);
     legendArray[8][1] = new JLabel(
-            "<html>Alien with 1 weapon (no attachments) in cell with 2 weapons, facing north</html>");
+            "<html>Alien with 1 weapon (no attachments) in cell with 2 weapons"
+                    + ", facing north</html>");
     legendArray[8][1].setPreferredSize(labelDim);
     descr.add(legendArray[8][1]);
 
@@ -760,23 +761,6 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     return new ImageIcon(empty);
   }
 
-  int highlightedRow = -1;
-  int highlightedCol = -1;
-
-  public void updateHighlight(int newRow, int newCol) {
-    // Remove highlight from the current position
-    if (highlightedRow != -1 && highlightedCol != -1) {
-      mapArray[highlightedRow][highlightedCol].setIcon(createEmptyCell()); // Reset previous cell
-    }
-
-    // Update the highlighted position to the new location
-    highlightedRow = newRow;
-    highlightedCol = newCol;
-
-    // Set highlight on the new position
-
-    mapArray[highlightedRow][highlightedCol].setIcon(createActiveCell());
-  }
 
   /**
    * handles button clicks on the map clicked Cell's info is diplayed below the

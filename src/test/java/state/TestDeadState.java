@@ -16,7 +16,7 @@ public class TestDeadState {
   public void testWithWeapon() {
     Environment e = Environment.getEnvironment(12,12);
     Human human = new Human("Bob", 20, 5);
-    AIContext ai = new AIContext(human, e);
+    AiContext ai = new AiContext(human, e);
     Weapon w = new MockWeapon();
     e.addLifeForm(human, 5,5);
     e.addWeapon(w, 5,5);
@@ -33,7 +33,7 @@ public class TestDeadState {
   public void testWithoutWeapon() {
     Environment e = Environment.getEnvironment(12,12);
     Human human = new Human("Bob", 20, 5);
-    AIContext ai = new AIContext(human, e);
+    AiContext ai = new AiContext(human, e);
     human.takeHit(30);
     System.out.println(human.getCurrentLifePoints());
     ai.setCurrentState(ai.getDeadState());
