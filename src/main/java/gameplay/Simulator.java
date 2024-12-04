@@ -56,7 +56,7 @@ public class Simulator implements TimerObserver {
       SimpleTimer timer = new SimpleTimer(1000);
       Simulator simulator = new Simulator(e, timer, 4, 4);
       timer.addTimeObserver(simulator);
-      timer.start();
+      simulator.startSimulation();
 
     } catch (RecoveryRateException e) {
       throw new RuntimeException(e);

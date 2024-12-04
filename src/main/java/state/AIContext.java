@@ -19,6 +19,7 @@ public class AIContext implements TimerObserver {
   public AIContext(LifeForm lf, Environment e) {
     lifeform = lf;
     environment = e;
+    e.addLifeForm(lf, 1, 1);
     this.outOfAmmoState = new OutOfAmmoState(this, lf);
     this.hasWeaponState = new HasWeaponState(this, lf);
     this.noWeaponState = new NoWeaponState(this, lf);
@@ -30,9 +31,10 @@ public class AIContext implements TimerObserver {
     if (lifeform.getCurrentLifePoints() <= 0) {
       setCurrentState(deadState);
     } else {
-      currentState.executeAction();
+
       if (currentState == noWeaponState) {
         setCurrentState(noWeaponState);
+
       }
     }
   }
