@@ -1479,7 +1479,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
               + e.getLifeForm(e.focusRow, e.focusCol));
       //e.addObserver(g);
       e.addObserver(gui);
-      SimpleTimer timer = new SimpleTimer(1000);
+      SimpleTimer timer = new SimpleTimer(3000);
       //InvokerBuilder builder = new InvokerBuilder();
       //builder.loadCommands();
       //Invoker controller = builder.build();

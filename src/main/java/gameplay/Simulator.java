@@ -93,7 +93,7 @@ public class Simulator implements TimerObserver {
       int row = random.nextInt(environment.getNumRows());
       int col = random.nextInt(environment.getNumCols());
       placed = environment.addLifeForm(lifeform, row, col);
-      System.out.println("Placed " + lifeform + " at: " + row + ", " + col);
+      //System.out.println("Placed " + lifeform + " at: " + row + ", " + col);
     }
   }
 

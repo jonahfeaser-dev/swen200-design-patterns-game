@@ -1,5 +1,6 @@
 package state;
 
+import environment.Environment;
 import lifeform.LifeForm;
 
 public class OutOfAmmoState extends ActionState {
@@ -7,6 +8,8 @@ public class OutOfAmmoState extends ActionState {
   public OutOfAmmoState(AiContext context, LifeForm lifeform) {
     super(context, lifeform);
   }
+
+  Environment environment = context.getEnvironment();
 
   @Override
   void executeAction() {
@@ -16,7 +19,7 @@ public class OutOfAmmoState extends ActionState {
       lifeform.getWeapon().reload();
       context.setCurrentState(context.getHasWeaponState());
     }
-    //e.notifyObservers(lifeform.getRow(), lifeform.getCol(),
-    // lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
+    environment.notifyObservers(lifeform.getRow(), lifeform.getCol(),
+        lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 }

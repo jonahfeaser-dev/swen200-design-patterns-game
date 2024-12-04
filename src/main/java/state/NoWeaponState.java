@@ -51,17 +51,19 @@ public class NoWeaponState extends ActionState {
     if (lifeform.getCurrentLifePoints() <= 0) {
       context.setCurrentState(context.getDeadState());
     } else {
-      Weapon[] weapons = environment.getWeapons(lifeform.getRow(), lifeform.getCol());
-      if (weapons != null && weapons.length > 0 && weapons[0] != null) {
-        Weapon[] wep = environment.getWeapons(lifeform.getRow(), lifeform.getCol());
-        lifeform.pickUpWeapon(wep[0]);
-        context.setCurrentState(context.getHasWeaponState());
-      } else {
-        search();
+      if (lifeform.getRow() > -1) {
+        Weapon[] weapons = environment.getWeapons(lifeform.getRow(), lifeform.getCol());
+        if (weapons != null && weapons.length > 0 && weapons[0] != null) {
+          Weapon[] wep = environment.getWeapons(lifeform.getRow(), lifeform.getCol());
+          lifeform.pickUpWeapon(wep[0]);
+          context.setCurrentState(context.getHasWeaponState());
+        } else {
+          search();
+        }
       }
     }
-    //e.notifyObservers(lifeform.getRow(), lifeform.getCol(),
-    // lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
+    environment.notifyObservers(lifeform.getRow(), lifeform.getCol(),
+        lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
 }

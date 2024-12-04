@@ -248,15 +248,19 @@ public class Environment implements EnvironmentSubject {
       observer.updateCell(row, col, lf, weapon1, weapon2);
     }
     */
+
+
     for (EnvironmentObserver observer : observers) {
-      for (int i = 0; i < row; i++) {
-        for (int j = 0; j < col; j++) {
+      for (int i = 0; i <= row; i++) {
+        for (int j = 0; j <= col; j++) {
           LifeForm lifeform = getLifeForm(row, col);
           Weapon[] weapons = getWeapons(row, col);
           observer.updateCell(row, col, lifeform, weapons[0], weapons[1]);
         }
       }
     }
+
+
   }
 
   public void setGameBoardState(int row, int col, LifeForm lf, Weapon weapon1, Weapon weapon2) {

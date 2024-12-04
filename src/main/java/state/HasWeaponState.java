@@ -8,7 +8,7 @@ import lifeform.LifeForm;
 import java.util.Random;
 
 public class HasWeaponState extends ActionState {
-  Environment environment = Environment.getInstance();
+  Environment environment = context.getEnvironment();
 
   public HasWeaponState(AiContext context, LifeForm lifeform) {
     super(context, lifeform);
@@ -21,6 +21,13 @@ public class HasWeaponState extends ActionState {
                 && lifeform instanceof Alien) || (findTarget() instanceof Alien
             && lifeform instanceof Human)) {
           lifeform.attack(findTarget(), lifeform.getWeapon().getMaxRange());
+          if (findTarget() != null) {
+            environment.notifyObservers(findTarget().getRow(), findTarget().getCol(),
+                    findTarget(), findTarget().getWeapon(), findTarget().getWeapon2());
+            if (findTarget().getCurrentLifePoints() == 0) {
+              context.setCurrentState(context.getDeadState());
+            }
+          }
         }
       } else {
         search();
@@ -93,13 +100,19 @@ public class HasWeaponState extends ActionState {
         return null;
     }
 
+    /*
     if (target == null) {
       System.out.println("No target found in the direction: " + direction);
       return null;
     } else {
       System.out.println("Found target: " + target);
     }
-    return target;
+
+     */
+    if (target != null && target.getCurrentLifePoints() > 0) {
+      return target;
+    }
+    return null;
   }
 
 
@@ -141,7 +154,14 @@ public class HasWeaponState extends ActionState {
       context.setCurrentState(context.getDeadState());
     } else {
       attackTarget();
+      if (findTarget() != null) {
+        environment.notifyObservers(findTarget().getRow(), findTarget().getCol(),
+                findTarget(), findTarget().getWeapon(), findTarget().getWeapon2());
+      }
     }
+    environment.notifyObservers(lifeform.getRow(),
+            lifeform.getCol(), lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
+
   }
 
 }
