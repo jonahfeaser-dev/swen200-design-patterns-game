@@ -1,6 +1,7 @@
 package gameplay;
 import environment.Environment;
 import exceptions.RecoveryRateException;
+import gameboard.GameBoard;
 import gui.Gui;
 import lifeform.Alien;
 import lifeform.Human;
@@ -15,7 +16,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Simulator implements TimerObserver {
-  private Environment environment;
+  private Environment environment = Environment.getInstance();
   private List<AIContext> aiContexts;
   private Random random;
   private SimpleTimer timer;

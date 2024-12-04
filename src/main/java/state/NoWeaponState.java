@@ -12,27 +12,6 @@ public class NoWeaponState extends ActionState {
     super(context, lifeform);
   }
 
-
-  void attackTarget() {
-    lifeform.getWeapon().fire(lifeform.getWeapon().getMaxRange());
-    if(lifeform.getWeapon().getCurrentAmmo() <= 0) {
-      context.setCurrentState(context.getOutOfAmmoState());
-    }
-  }
-
-  void aquireWeapon() {
-
-  }
-
-
-  void respawn() {
-
-  }
-
-
-  void reload() {
-
-  }
   void search() {
     Random random = new Random();
     String newDirection = lifeform.getDirection();
@@ -78,6 +57,7 @@ public class NoWeaponState extends ActionState {
         search();
       }
     }
+    //e.notifyObservers(lifeform.getRow(), lifeform.getCol(), lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
 }

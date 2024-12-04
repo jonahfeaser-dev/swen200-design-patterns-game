@@ -4,6 +4,7 @@ import environment.Environment;
 import exceptions.RecoveryRateException;
 import lifeform.Alien;
 import lifeform.Human;
+import org.junit.Before;
 import org.junit.Test;
 import weapon.MockWeapon;
 import weapon.Weapon;
@@ -12,6 +13,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
 public class TestHasWeaponState {
+  @Before
+  public void resetEnvironment() {
+    Environment.resetSingleton();
+  }
   @Test
   public void testNoTarget() {
     Environment e = Environment.getEnvironment(12, 12);

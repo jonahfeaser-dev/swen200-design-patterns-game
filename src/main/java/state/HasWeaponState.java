@@ -145,6 +145,7 @@ public class HasWeaponState extends ActionState {
     } else {
       attackTarget();
     }
+    e.notifyObservers(lifeform.getRow(), lifeform.getCol(), lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
 }

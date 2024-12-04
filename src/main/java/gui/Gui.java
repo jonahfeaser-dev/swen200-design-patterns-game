@@ -92,7 +92,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   public Gui() throws RecoveryRateException {
 
     // create the game environment
-    e = Environment.getEnvironment(12, 12);
+    e = Environment.getEnvironment(ROWS, COLS);
 
     setLayout(new BorderLayout());
 
@@ -713,6 +713,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     // from StackOverflow.com
     // credit Werner Kvalem Vesterås,
     // http://stackoverflow.com/questions/15053214/converting-an-imageicon-to-a-bufferedimage
+
     BufferedImage bi = new BufferedImage(icon.getIconWidth(),
             icon.getIconHeight(), BufferedImage.TYPE_3BYTE_BGR);
     Graphics drawer = bi.getGraphics();
@@ -738,6 +739,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     }
 
     return new ImageIcon(bi);
+
+
   }
 
   /**

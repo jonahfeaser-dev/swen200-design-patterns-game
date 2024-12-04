@@ -2,6 +2,7 @@ package state;
 
 import environment.Environment;
 import lifeform.Human;
+import org.junit.Before;
 import org.junit.Test;
 import weapon.MockWeapon;
 import weapon.Weapon;
@@ -13,6 +14,10 @@ import static org.junit.Assert.*;
  * Lead Author: Amanda DiFalco
  */
 public class TestNoWeaponState {
+  @Before
+  public void setUp() {
+    Environment.resetSingleton();
+  }
   @Test
   public void testForWeapon() {
     Environment e = Environment.getEnvironment(12, 12);
