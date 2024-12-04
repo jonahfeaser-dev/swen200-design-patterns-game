@@ -40,11 +40,11 @@ after the certain lab is finished.)
 
 Answer: Using the following table
 
-| Task                 | Assignee       | Deadline | Progress (date)                                                                    |
-|----------------------|----------------|----------|------------------------------------------------------------------------------------|
-| Movement and turning | Amanda DiFalco | 11/16    | turn and movement basics are finished, may need some refactoring (11/16)           |
-| Invoker              | Madison Shook  | 11/19    | Invoker almost finished, waiting on commands (11/17) Done(11/20)                   |
-| Commands             | Jonah Feaser   | 11/19    | Commands started(11/17) Refactoring needed for commands to work(11/19) Done(11/20) |
+| Task                                                        | Assignee       | Deadline | Progress (date)                                                                |
+|-------------------------------------------------------------|----------------|----------|--------------------------------------------------------------------------------|
+| AIContext, ActionStates, 4 states                           | Madison Shook  | 11/26    | made AIContext and ActionState classes (11/26)                                 |
+| Refactoring and Simulator                                   | Amanda DiFalco | 12/01    | Made Simulator needs refactoring(12/01) simulator and states implemented(12/4) |
+| Implementing gui and simulator. Putting everything together | Jonah Feaser   | 12/04    | connected Simulator and gui (12/4)                                             |
 
 # Team Meeting Log
 
