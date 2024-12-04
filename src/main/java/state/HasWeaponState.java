@@ -90,6 +90,8 @@ public class HasWeaponState extends ActionState {
     if (target == null) {
       System.out.println("No target found in the direction: " + direction);
       return null;
+    } else {
+      System.out.println("Found target: " + target);
     }
     return target;
   }
@@ -135,7 +137,6 @@ public class HasWeaponState extends ActionState {
       case 2:
         break;
     }
-    System.out.println("Lifeform searching");
   }
   @Override
   void executeAction() {

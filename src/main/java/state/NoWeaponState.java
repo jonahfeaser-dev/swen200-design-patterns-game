@@ -18,7 +18,6 @@ public class NoWeaponState extends ActionState {
     if(lifeform.getWeapon().getCurrentAmmo() <= 0) {
       context.setCurrentState(context.getOutOfAmmoState());
     }
-
   }
 
   void aquireWeapon() {
@@ -62,7 +61,6 @@ public class NoWeaponState extends ActionState {
       case 2:
         break;
     }
-    System.out.println("Lifeform searching");
   }
 
 

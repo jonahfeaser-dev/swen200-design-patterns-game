@@ -12,7 +12,6 @@ public abstract class ActionState {
   public ActionState(AIContext context, LifeForm lifeform) {
     this.context = context;
     this.lifeform = lifeform;
-
   }
   abstract void executeAction();
 

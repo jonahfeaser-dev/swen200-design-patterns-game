@@ -12,6 +12,7 @@ public class DeadState extends ActionState {
     super(context, lifeform);
   }
   void respawn() {
+    LifeForm life = lifeform;
     if(lifeform.hasWeapon()) {
       Weapon wep = lifeform.getWeapon();
       Random randomI = new Random();
@@ -21,11 +22,17 @@ public class DeadState extends ActionState {
       e.removeWeapon(wep, lifeform.getRow(), lifeform.getCol());
       e.addWeapon(wep, randomRow, randomCol);
     }
-    lifeform.respawnHealth();
-    context.setCurrentState(context.getNoWeaponState());
+    e.removeLifeForm(lifeform.getRow(), lifeform.getCol());
+    e.addLifeForm(life, life.getRow(),life.getCol());
+    //lifeform.respawnHealth();
+    //context.setCurrentState(context.getNoWeaponState());
   }
   @Override
   void executeAction() {
+  if(lifeform.getCurrentLifePoints() == 0) {
     respawn();
+    context.setCurrentState(context.getNoWeaponState());
+    System.out.println("Respawning...");
+  }
   }
 }

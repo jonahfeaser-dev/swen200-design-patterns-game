@@ -24,6 +24,8 @@ import command.Invoker;
 import command.InvokerBuilder;
 import command.InvokerGui;
 import gameboard.GameBoard;
+import gameplay.SimpleTimer;
+import gameplay.Simulator;
 import recovery.RecoveryFractional;
 import recovery.RecoveryLinear;
 import weapon.ChainGun;
@@ -84,12 +86,13 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * GUI
+   *
    * @throws RecoveryRateException
    */
   public Gui() throws RecoveryRateException {
 
     // create the game environment
-    e = Environment.getEnvironment(ROWS, COLS);
+    e = Environment.getEnvironment(12, 12);
 
     setLayout(new BorderLayout());
 
@@ -139,7 +142,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
      * legendArray[2][1] = new
      * JLabel("<html>one weapon with one attachment</html>");
      * descr.add(legendArray[2][1]);
-     * 
+     *
      * //one weapon only - two attachments temp = createEmptyCell(); temp =
      * addFirstWeapon(temp, 2); legendArray[3][0] = new JLabel(temp);
      * icons.add(legendArray[3][0], BorderLayout.LINE_START); legendArray[3][1] =
@@ -204,7 +207,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     legendArray[8][0] = new JLabel(temp);
     icons.add(legendArray[8][0]);
     legendArray[8][1] = new JLabel(
-        "<html>Alien with 1 weapon (no attachments) in cell with 2 weapons, facing north</html>");
+            "<html>Alien with 1 weapon (no attachments) in cell with 2 weapons, facing north</html>");
     legendArray[8][1].setPreferredSize(labelDim);
     descr.add(legendArray[8][1]);
 
@@ -234,8 +237,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     legendArray[10][0] = new JLabel(temp);
     icons.add(legendArray[10][0]);
     legendArray[10][1] = new JLabel(
-        "<html>Human with 1 weapon (no attachments) in cell with 2 weapons, "
-                + "facing south</html>");
+            "<html>Human with 1 weapon (no attachments) in cell with 2 weapons, "
+                    + "facing south</html>");
     legendArray[10][1].setPreferredSize(labelDim);
     descr.add(legendArray[10][1]);
 
@@ -295,11 +298,11 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     legend.add(descr, BorderLayout.CENTER);
 
     stats = new JLabel("<html><center><p>Cell Stats Will Go Here...</p>"
-        + "LifeForm Type: name [if LifeForm in Cell]<br>"
+            + "LifeForm Type: name [if LifeForm in Cell]<br>"
             + "LifeForm LP: <br>" + "Weapon: weapon<br>"
-        + "Direction: direction<br>"
+            + "Direction: direction<br>"
             + "-------------------------------------------<br>"
-        + "Weapon1 Info: [if present]<br>" + "Weapon2 Info: [if present]</center></html>");
+            + "Weapon1 Info: [if present]<br>" + "Weapon2 Info: [if present]</center></html>");
     stats.setPreferredSize(new Dimension(600, 200));
     statsPanel = new JPanel();
     statsPanel.add(stats);
@@ -319,7 +322,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * create an empty map grid square
-   * 
+   *
    * @return
    */
   public ImageIcon createEmptyCell() {
@@ -340,7 +343,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   /**
    * create an empty map grid square, with a pick background to indicate that this
    * is focus cell
-   * 
+   *
    * @return
    */
   public ImageIcon createActiveCell() {
@@ -359,10 +362,11 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   }
 
   /* ~~~ ADD ITEMS TO A CELL ~~~ */
+
   /**
    * adds a weapon in the upper righthand corner of the cell, assumes the first
    * weapon slot is empty
-   * 
+   *
    * @param icon           the current image of the cell
    * @param numAttachments number of attachments for the first weapon
    * @return an updated image for a cell
@@ -395,7 +399,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   /**
    * adds a weapon in the lower righthand corner of the cell, assumes the second
    * weapon slot is empty
-   * 
+   *
    * @param icon           the current image of the cell
    * @param numAttachments number of attachments for the second weapon
    * @return the update image of the cell
@@ -431,7 +435,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
    * point will be a bar "behind" the Alien, i.e. if the Alien is facing North,
    * the bar will appear to the South if the Alien is carrying a weapon, the
    * weapon will appear as a dot in the center of Alien's icon
-   * 
+   *
    * @param icon
    * @param alien
    * @return
@@ -471,7 +475,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
    * point will be a bar "behind" the Alien, i.e. if the Alien is facing North,
    * the bar will appear to the South if the Alien is carrying a weapon, the
    * weapon will appear as a dot in the center of Alien's icon
-   * 
+   *
    * @param icon
    * @param human
    * @return
@@ -508,7 +512,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * add the icon for a weapon belonging to a lifeform in the center of the cell
-   * 
+   *
    * @param icon           the current cell image
    * @param numAttachments how many attachments the lifeform's weapon has
    * @return the updated image
@@ -541,8 +545,8 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   /**
    * add a lifebar "behind" a Lifeform. If the LifeForm is facing North, the
    * lifebar will be on the south side of the lifeform icon
-   * 
-   * @param icon           the current cell image
+   *
+   * @param icon  the current cell image
    * @param being how many attachments the lifeform's weapon has
    * @return the updated image
    */
@@ -591,9 +595,10 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   }
 
   /* ~~~ REMOVE ITEMS FROM A CELL ~~~ */
+
   /**
    * removes a weapon in the upper righthand corner of the cell
-   * 
+   *
    * @param icon the current image of the cell
    * @return an updated image for a cell
    */
@@ -617,7 +622,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * removes a weapon in the lower righthand corner of the cell
-   * 
+   *
    * @param icon the current image of the cell
    * @return the updated image of the cell
    */
@@ -643,7 +648,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
   /**
    * removes the icon for a weapon belonging to a lifeform in the center of the
    * cell
-   * 
+   *
    * @param icon the current cell image
    * @return the updated image
    */
@@ -668,7 +673,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * removes the Human icon from a cell
-   * 
+   *
    * @param icon
    * @return
    */
@@ -698,7 +703,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * removes the lifebar from an image
-   * 
+   *
    * @param icon  the current image
    * @param being the lifeform in the cell
    * @return the updated image
@@ -737,7 +742,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * create an empty pad 240 wide x GRID_SIZE high
-   * 
+   *
    * @return
    */
   public ImageIcon createEmptyPad() {
@@ -751,8 +756,10 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
     return new ImageIcon(empty);
   }
+
   int highlightedRow = -1;
   int highlightedCol = -1;
+
   public void updateHighlight(int newRow, int newCol) {
     // Remove highlight from the current position
     if (highlightedRow != -1 && highlightedCol != -1) {
@@ -767,12 +774,13 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
     mapArray[highlightedRow][highlightedCol].setIcon(createActiveCell());
   }
-    /**
-     * handles button clicks on the map clicked Cell's info is diplayed below the
-     * Map LATER: cell action options will be displayed to the East of the Map
-     *
-     * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-     */
+
+  /**
+   * handles button clicks on the map clicked Cell's info is diplayed below the
+   * Map LATER: cell action options will be displayed to the East of the Map
+   *
+   * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+   */
   @Override
   public void actionPerformed(ActionEvent arg0) {
 
@@ -817,7 +825,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
       mapFocusCol = e.focusCol;
       // update the focus cell's background color to pink
       temp = createActiveCell();
-;
+      ;
       lifeform = e.getLifeForm(mapFocusRow, mapFocusCol);
       weapon1 = e.getWeapons(mapFocusRow, mapFocusCol)[0];
       weapon2 = e.getWeapons(mapFocusRow, mapFocusCol)[1];
@@ -867,7 +875,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
       }
       stats.setText(update);
       mapArray[mapFocusRow][mapFocusCol].setIcon(temp);
-      g = GameBoard.getGameBoard(ROWS,COLS, mapArray, e);
+      g = GameBoard.getGameBoard(ROWS, COLS, mapArray, e);
       //g = new GameBoard(ROWS,COLS, mapArray, e);
     }
 
@@ -879,7 +887,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
    * attachments
    */
 
-  private void initializeEnvironment() {
+  public void initializeEnvironment() {
     ImageIcon tempIcon;
 
     Human h1 = new Human("Human1", 15, 3);
@@ -887,7 +895,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     Human h3 = new Human("Human3", 25, 2);
     Human h4 = new Human("Human4", 30, 8);
 
-    Human[] h = { h1, h2, h3, h4 };
+    Human[] h = {h1, h2, h3, h4};
     boolean placed = false;
     // add humans to random locations
     int randRow = (int) (Math.random() * ROWS);
@@ -912,7 +920,7 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
       Alien a2 = new Alien("Alien2", 30, l, 2);
       Alien a3 = new Alien("Alien3", 10, f, 1);
       Alien a4 = new Alien("Alien4", 15, l, 4);
-      Alien[] a = { a1, a2, a3, a4 };
+      Alien[] a = {a1, a2, a3, a4};
 
       for (int i = 0; i < 4; i++) {
         do {
@@ -1423,16 +1431,16 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
   /**
    * redraws the map cell to reflect the new state of the cell in the Environment
-   * 
+   *
    * @see gameplay.EnvironmentObserver#updateCell(int, int, lifeform.LifeForm,
-   *      weapon.Weapon, weapon.Weapon)
+   * weapon.Weapon, weapon.Weapon)
    */
   @Override
   public void updateCell(int row, int col, LifeForm lifeform,
                          Weapon weapon1, Weapon weapon2) {
     // clear the cell
-    //ImageIcon tempIcon = createEmptyCell();
-    ImageIcon tempIcon = createActiveCell();
+    ImageIcon tempIcon = createEmptyCell();
+    //ImageIcon tempIcon = createActiveCell();
 
     // add a life form, if one exists
     // remove any dead lifeforms
@@ -1459,7 +1467,6 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
 
     // repaint the cell
     mapArray[row][col].setIcon(tempIcon);
-
     // if the cell if focus has changed, update that into
     if (row == mapFocusRow && col == mapFocusCol) {
       Object temp = new Object(); // for Action event
@@ -1467,16 +1474,16 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
               "cell: " + row + " " + col);
       actionPerformed(refocus);
     }
-    //e.focusRow = row;
-    //e.focusCol = col;
   }
 
   /**
    * Main method runs Gui and Invoker
+   *
    * @param args
    */
   public static void main(String[] args) {
     try {
+
       Gui gui = new Gui();
       //g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
       System.out.println("focusRow: " + e.focusRow
@@ -1485,18 +1492,22 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
               + e.getLifeForm(e.focusRow, e.focusCol));
       //e.addObserver(g);
       e.addObserver(gui);
-      InvokerBuilder builder = new InvokerBuilder();
-      builder.loadCommands();
-      Invoker controller = builder.build();
-      InvokerGui invGui = new InvokerGui(controller);
+      SimpleTimer timer = new SimpleTimer(1000);
+      //InvokerBuilder builder = new InvokerBuilder();
+      //builder.loadCommands();
+      //Invoker controller = builder.build();
+      //InvokerGui invGui = new InvokerGui(controller);
+      Simulator sim = new Simulator(e,timer,15,10);
+      //timer.start();
+      sim.startSimulation(timer);
+      //invGui.startGui();
+      //gui.initializeEnvironment();
+      //g = GameBoard.getGameBoard(ROWS, COLS, gui.mapArray, e);
 
-      invGui.startGui();
-      gui.initializeEnvironment();
-      g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
+
     } catch (RecoveryRateException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
   }
-
 }

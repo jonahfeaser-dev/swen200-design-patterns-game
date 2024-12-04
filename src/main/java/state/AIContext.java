@@ -6,6 +6,8 @@ import lifeform.LifeForm;
 
 import javax.swing.plaf.nimbus.State;
 
+import static gui.Gui.e;
+
 public class AIContext implements TimerObserver {
 
   private LifeForm lifeform;
@@ -23,6 +25,7 @@ public class AIContext implements TimerObserver {
     this.hasWeaponState = new HasWeaponState(this, lf);
     this.noWeaponState = new NoWeaponState(this, lf);
     this.deadState = new DeadState(this, lf);
+    currentState = noWeaponState;
   }
 
   @Override
@@ -35,10 +38,13 @@ public class AIContext implements TimerObserver {
         setCurrentState(noWeaponState);
       }
     }
+    //e.notifyObservers(lifeform.getRow(), lifeform.getCol(), lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
   public void execute() {
     currentState.executeAction();
+    System.out.println("Current state is: " + currentState);
+    //e.notifyObservers(getLifeForm().getRow(), getLifeForm().getCol(), lifeform, lifeform.getWeapon(), lifeform.getWeapon2());
   }
 
   public OutOfAmmoState getOutOfAmmoState() {
@@ -72,9 +78,6 @@ public class AIContext implements TimerObserver {
   public Environment getEnvironment() {
     return environment;
   }
-
-
-
 
 
 }
