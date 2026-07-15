@@ -1,51 +1,48 @@
-# Lab 6 Description
+# Aliens vs. Humans: A Design Patterns Simulation
 
-Please write a brief description here.
+A Java Swing simulation game built as the final group project for **SWEN 200 (Design Patterns)** at Shippensburg University. The assignment: apply the object-oriented design patterns covered in the course to a working simulation where humans and aliens battle it out on a grid, using weapons, armor, and AI-driven behavior.
 
-# Team Contract
+Beyond the gameplay, this project was also most of our team's first hands-on experience using Git for a real team workflow — branching, merging, and coordinating changes across three people.
 
-(Answer each of the following questions. Add anything you want at the bottom of
-the section.)
+## How it works
 
-**Is it acceptable for one or two team members to do more work than the others
-in order to get the team an A?**
+Humans and aliens are placed randomly on a grid (`Environment`). Each turn, an AI-driven controller (`AiContext`) decides each life form's action based on its current state — searching for a weapon, attacking, reloading, or retreating when out of ammo. A `SimpleTimer` drives the simulation loop, and a Swing GUI renders the board and updates live as the simulation runs.
 
-Answer: No it is not, everyone should do their part assigned to them.
+## Design patterns used
 
-**How will you use the in-class time?**
+This project was explicitly built to demonstrate the following patterns:
 
-Answer: Organizing the work load and updating each other on where we are in the project.
+- **State** — `LifeForm` behavior (`NoWeaponState`, `HasWeaponState`, `OutOfAmmoState`, `DeadState`) changes based on context, driven by `AiContext`
+- **Command** — Player/AI actions (`MoveCommand`, `AttackCommand`, `ReloadCommand`, `TurnCommand`, `AcquireWeaponCommand`, `DropWeaponCommand`) are encapsulated as objects and dispatched through an `Invoker`
+- **Observer** — `GameBoard` and the GUI subscribe to `Environment` changes; simulation objects subscribe to timer ticks via `TimerObserver`
+- **Strategy** — Alien recovery behavior is pluggable (`RecoveryLinear`, `RecoveryFractional`, `RecoveryNone`)
+- **Decorator** — Weapons can be wrapped with attachments (`Scope`, `Stabilizer`, `PowerBooster`) that modify base behavior (`GenericWeapon`)
+- **Singleton** — `Environment` and `GameBoard` each maintain a single shared instance
 
-**How often will you meet outside of class?**
+## Tech stack
 
-Answer: Once or twice after class, and we will have a group chat to update each other.
+- Java, Swing (GUI)
+- Gradle (build)
+- JUnit 4 (unit tests)
+- Checkstyle (style enforcement)
 
-**How will work be divided among team members?**
+## Running it
 
-Answer: Amanda will be person B, Madison will be person C, Jonah will be person D
+```bash
+./gradlew build
+./gradlew run
+```
 
-(Besides coding, tasks include printing the code and the sheets, etc.)
+Or open the project in IntelliJ and run `gui.Gui`'s `main` method directly.
 
-**What will you do if one or more team members are not doing their share of the work?**
+## Testing
 
-Answer: They will be contacted and reminded of the deadline. If they are not responding or need help
-another team member will assist.
+Unit tests cover the core simulation logic — weapons, states, recovery strategies, and the environment/cell model.
 
-(Such decisions must be reported to the instructor in written form. The member
-receiving the penalty may switch to another team at the instructor's discretion
-after the certain lab is finished.)
+```bash
+./gradlew test
+```
 
+## Team
 
-**How will you track who is responsible for which tasks and the work progress?**
-
-Answer: Using the following table
-
-| Task                                                        | Assignee       | Deadline | Progress (date)                                                                |
-|-------------------------------------------------------------|----------------|----------|--------------------------------------------------------------------------------|
-| AIContext, ActionStates, 4 states                           | Madison Shook  | 11/26    | made AIContext and ActionState classes (11/26)                                 |
-| Refactoring and Simulator                                   | Amanda DiFalco | 12/01    | Made Simulator needs refactoring(12/01) simulator and states implemented(12/4) |
-| Implementing gui and simulator. Putting everything together | Jonah Feaser   | 12/04    | connected Simulator and gui (12/4)                                             |
-
-# Team Meeting Log
-
-https://docs.google.com/document/d/1JfRq4qXurSZ4DWRqV5H6BDHZ9SkOZ-ZqtOYymUVfgZg/edit?tab=t.0
+Built by Amanda, Madison, and Jonah as a three-person team project.
