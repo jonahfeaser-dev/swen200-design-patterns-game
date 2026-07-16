@@ -49,7 +49,7 @@ public class GameBoard implements EnvironmentObserver {
   public static GameBoard getGameBoard(int rows, int cols,
                                        JButton[][] mapArray, Environment environment) {
     if (singleton == null) {
-      singleton = new GameBoard(row, col, mapArray, environment);
+      singleton = new GameBoard(rows, cols, mapArray, environment);
     }
     return singleton;
   }

@@ -1472,24 +1472,23 @@ public class Gui extends JFrame implements ActionListener, EnvironmentObserver {
     try {
 
       Gui gui = new Gui();
-      //g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
+      g = GameBoard.getGameBoard(ROWS,COLS, gui.mapArray, e);
       System.out.println("focusRow: " + e.focusRow
               + ", focusCol: " + e.focusCol);
       System.out.println("LifeForm at focus cell: "
               + e.getLifeForm(e.focusRow, e.focusCol));
-      //e.addObserver(g);
+      e.addObserver(g);
       e.addObserver(gui);
       SimpleTimer timer = new SimpleTimer(3000);
-      //InvokerBuilder builder = new InvokerBuilder();
-      //builder.loadCommands();
-      //Invoker controller = builder.build();
-      //InvokerGui invGui = new InvokerGui(controller);
+      InvokerBuilder builder = new InvokerBuilder();
+      builder.loadCommands();
+      Invoker controller = builder.build();
+      InvokerGui invGui = new InvokerGui(controller);
       Simulator sim = new Simulator(e,timer,15,10);
-      //timer.start();
       sim.startSimulation(timer);
-      //invGui.startGui();
-      //gui.initializeEnvironment();
-      //g = GameBoard.getGameBoard(ROWS, COLS, gui.mapArray, e);
+      invGui.startGui();
+      gui.initializeEnvironment();
+      g = GameBoard.getGameBoard(ROWS, COLS, gui.mapArray, e);
 
 
     } catch (RecoveryRateException e) {

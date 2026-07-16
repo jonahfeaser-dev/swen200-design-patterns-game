@@ -38,14 +38,14 @@ public class AiContext implements TimerObserver {
   public void updateTime(int time) {
     if (lifeform.getCurrentLifePoints() <= 0) {
       setCurrentState(deadState);
-    } else {
-
-      if (currentState == noWeaponState) {
-        setCurrentState(noWeaponState);
-
-      }
+    } else if (isPlayerControlled()){
+      execute();
     }
 
+  }
+
+  private boolean isPlayerControlled() {
+    return environment.getLifeForm(environment.focusRow, environment.focusCol) == lifeform;
   }
 
   /**
